@@ -63,17 +63,28 @@ toggle.onclick = video.onclick = togglePlayback;
 video.onplay = video.onpause = video.onvolumechange = reflectPlayback;
 video.onended = () => { paused = true; reflectPlayback(); };
 video.ontimeupdate = updateTime;
-enlarge.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
-enlarge.onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else if (document.fullscreenEnabled) await player.requestFullscreen();
-    else video.webkitEnterFullscreen();
-  } catch { video.controls = true; }
-};
-document.addEventListener("fullscreenchange", () => {
-  const full = document.fullscreenElement === player;
+function reflectSize() {
+  const full = document.fullscreenElement === player || player.classList.contains("expanded");
   icon(enlarge, full ? "Exit full screen" : "Full screen", full ? "shrink" : "expand");
+}
+function expandInPage(full) {
+  player.classList.toggle("expanded", full);
+  for (const part of document.querySelectorAll("header, .copy, figcaption, main > section, footer")) part.inert = full;
+  reflectSize();
+  enlarge.focus({preventScroll: true});
+}
+enlarge.onclick = async () => {
+  if (player.classList.contains("expanded")) return expandInPage(false);
+  if (document.fullscreenElement === player) return document.exitFullscreen().catch(() => {});
+  try {
+    if (document.fullscreenEnabled) await player.requestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else expandInPage(true);
+  } catch { expandInPage(true); }
+};
+document.addEventListener("fullscreenchange", reflectSize);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && player.classList.contains("expanded")) expandInPage(false);
 });
 function poster() {
   video.poster = phone.matches ? "good-point-zoom-mobile.jpg" : "good-point-zoom.jpg";

@@ -33,12 +33,12 @@ em{font-weight:400}
 h1 em{display:inline-block;position:relative;white-space:nowrap}
 h1 svg{position:absolute;width:101%;height:.17em;left:2%;top:97%}
 .hero .copy p{margin:23px auto 0;color:var(--muted);font-size:clamp(17px,1.45vw,21px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance}
-.showcase{margin:clamp(23px,3.1vh,36px) auto 0;width:min(100%,max(840px,119vh),1100px);position:relative}
+.showcase{margin:clamp(23px,3.1vh,36px) auto 0;width:min(100%,clamp(760px,150vh - 350px,1100px));position:relative}
 .player{border-radius:24px;overflow:hidden;background:#191720;position:relative;box-shadow:0 22px 48px -19px #42284352,0 3px 10px #43284215}
 #walkthrough{width:100%;display:block;aspect-ratio:16/9;cursor:pointer;object-fit:contain}
-.player:fullscreen{display:flex;flex-direction:column;border-radius:0;background:black}
-.player:fullscreen #walkthrough{flex:1;min-height:0}
-.player:fullscreen .controls{padding-bottom:env(safe-area-inset-bottom,0)}
+.player:is(:fullscreen,.expanded){display:flex;flex-direction:column;border-radius:0;background:black}
+.player:is(:fullscreen,.expanded) #walkthrough{flex:1;min-height:0}
+.player:is(:fullscreen,.expanded) .controls{padding-bottom:env(safe-area-inset-bottom,0)}
 .controls:not([hidden]){display:flex;align-items:center;color:#fff;gap:10px;padding:1px 13px}
 .controls button{min-width:40px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px}
 .controls button[hidden]{display:none}
@@ -62,7 +62,7 @@ h1 svg{position:absolute;width:101%;height:.17em;left:2%;top:97%}
  header{height:74px}
  .hero{padding-top:12px}
  .hero .copy p{margin-top:17px}
- .showcase{margin-top:20px;width:min(100%,max(790px,115vh))}
+ .showcase{margin-top:20px;width:min(100%,max(750px,150vh - 292px))}
 }
 @media(max-width:850px){
  .hero{padding-top:17px}
@@ -84,6 +84,10 @@ h1 svg{position:absolute;width:101%;height:.17em;left:2%;top:97%}
  .showcase figcaption{font-size:13px;margin:12px 1px}
  .compat{font-size:clamp(11px,3vw,13px);gap:5px;margin-top:20px}
 }
+
+.player.expanded{position:fixed;z-index:100;inset:0;width:100%;height:100dvh}
+body:has(.player.expanded){overflow:hidden}
+@media(max-height:720px) and (max-width:620px){.hero{padding-top:6px}.hero .copy p{margin-top:13px}.showcase{margin-top:15px;max-width:clamp(274px,80svh - 232px,420px)}h1{font-size:clamp(40px,11.5vw,52px)}}
 
 .from{gap:.55em;font-size:16px;font-weight:650;letter-spacing:-.02em}
 .from img{width:1.7em}
