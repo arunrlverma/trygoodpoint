@@ -112,7 +112,7 @@ if ("IntersectionObserver" in window) {
   animate();
 }
 
-const flow = { call: ["face","See face cues"], face: ["files","Check claim"], files: ["reply","Suggest reply"], reply: ["compact","Collapse to bar"] };
+const flow = { call: ["face","See face cues"], face: ["files","Check claim"], files: ["reply","Suggest reply"], reply: ["compact","Try compact mode"] };
 function fold(on) {
   demo.classList.toggle("compact",on);
   $(".meeting").hidden = !on;
@@ -141,6 +141,7 @@ function select(step) {
 for (const dialog of [demo,film]) {
   dialog.querySelector(".close").onclick = () => dialog.close();
   dialog.addEventListener("click", e => {
+    if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
@@ -164,7 +165,7 @@ document.addEventListener("click", event => {
     movie.play().catch(() => {});
   } else if (button.dataset.step) {
     select(button.dataset.step);
-    if (button.closest("[hidden]")) $(".choices [aria-pressed=true]").focus();
+    if (!demo.classList.contains("compact") && button.closest("[hidden]")) $(".choices [aria-pressed=true]").focus();
   }
 });
 $(".privacy-link").onclick = () => { $("#data").open = true; };
