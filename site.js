@@ -2,26 +2,106 @@ const $ = selector => document.querySelector(selector);
 const demo = $("#demo");
 const film = $("#film");
 const movie = $("#movie");
-const portraits = $("#portraits");
-const motion = $(".motion");
+const player = $("#player");
+const video = $("#walkthrough");
+const toggle = $("#toggle");
+const volume = $("#volume");
+const enlarge = $("#enlarge");
+const seek = $("#seek");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let paused = reduceMotion.matches;
-function animate() {
-  if (paused || document.hidden || demo.open || film.open) portraits.pause();
-  else portraits.play().catch(() => { paused = true; reflectPlayback(); });
+const phone = matchMedia("(max-width: 620px)");
+let paused = reduceMotion.matches || !!navigator.connection?.saveData;
+let onScreen = false;
+let requested = 0;
+function icon(button, label, name) {
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.querySelector("use").setAttribute("href", "#" + name);
 }
 function reflectPlayback() {
-  const label = portraits.paused ? "Play" : "Pause";
-  motion.setAttribute("aria-label", label + " animation");
-  motion.querySelector("use").setAttribute("href", "#" + label.toLowerCase());
+  const stopped = video.paused || video.ended;
+  icon(toggle, video.ended ? "Replay video" : stopped ? "Play video" : "Pause video", stopped ? "play" : "pause");
+  icon(volume, video.muted ? "Replay with sound" : "Mute video", video.muted ? "silent" : "sound");
+  volume.querySelector("span").textContent = video.muted ? "Sound on" : "Mute";
 }
-motion.onclick = () => { paused = !portraits.paused; animate(); };
-portraits.onplay = portraits.onpause = reflectPlayback;
+function animate() {
+  const sequence = ++requested;
+  if (paused || !onScreen || document.hidden || demo.open || film.open) video.pause();
+  else video.play().catch(() => {
+    if (sequence === requested) { paused = true; reflectPlayback(); }
+  });
+}
+function togglePlayback() {
+  paused = !video.paused && !video.ended;
+  if (video.ended) video.currentTime = 0;
+  animate();
+}
+function updateTime() {
+  const t = Math.min(video.currentTime, 18);
+  seek.value = String(t);
+  seek.style.setProperty("--progress", (100 * t / 18) + "%");
+  seek.setAttribute("aria-valuetext", Math.round(t) + " of 18 seconds");
+  $("#elapsed").textContent = "0:" + String(Math.floor(t)).padStart(2, "0");
+}
+seek.oninput = () => {
+  const target = Number(seek.value);
+  if (!video.readyState) video.preload = "auto";
+  video.currentTime = target;
+  updateTime();
+};
+volume.onclick = () => {
+  video.muted = !video.muted;
+  video.loop = video.muted;
+  if (!video.muted) {
+    video.currentTime = 0;
+    paused = false;
+    animate();
+  }
+  reflectPlayback();
+};
+toggle.onclick = video.onclick = togglePlayback;
+video.onplay = video.onpause = video.onvolumechange = reflectPlayback;
+video.onended = () => { paused = true; reflectPlayback(); };
+video.ontimeupdate = updateTime;
+enlarge.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+enlarge.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (document.fullscreenEnabled) await player.requestFullscreen();
+    else video.webkitEnterFullscreen();
+  } catch { video.controls = true; }
+};
+document.addEventListener("fullscreenchange", () => {
+  const full = document.fullscreenElement === player;
+  icon(enlarge, full ? "Exit full screen" : "Full screen", full ? "shrink" : "expand");
+});
+function poster() {
+  video.poster = phone.matches ? "good-point-zoom-mobile.jpg" : "good-point-zoom.jpg";
+}
+phone.addEventListener("change", () => {
+  const at = video.currentTime;
+  poster();
+  video.load();
+  if (at) video.currentTime = at;
+  animate();
+});
 reduceMotion.addEventListener("change", () => { paused = reduceMotion.matches; animate(); });
 document.addEventListener("visibilitychange", animate);
-animate();
+poster();
+video.controls = false;
+$(".controls").hidden = false;
+reflectPlayback();
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    animate();
+  }).observe(player);
+} else {
+  onScreen = true;
+  animate();
+}
 
-const flow = { call: ["files","Check files"], files: ["reply","Suggest reply"], reply: ["call","Start over"] };
+const flow = { call: ["files","Check claim"], files: ["reply","Suggest reply"], reply: ["call","Start over"] };
 function select(step) {
   for (const el of demo.querySelectorAll("[data-panel]")) el.hidden = el.dataset.panel !== step;
   for (const btn of demo.querySelectorAll(".choices button")) {
