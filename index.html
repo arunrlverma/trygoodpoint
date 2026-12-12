@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffaf4">
-<title>Good Point • Know what to say next</title>
-<meta name="description" content="Follow the conversation, check the facts against your files and get a suggested reply during a call. Try Good Point in a sample meeting.">
+<title>Good Point • Read the room. Know what to say.</title>
+<meta name="description" content="See facial cues, check claims against your files, and get a suggested reply on live calls. Try Good Point in a sample meeting.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<meta property="og:title" content="Good Point — Know what to say next">
+<meta property="og:title" content="Good Point — Read the room. Know what to say.">
 <meta property="og:description" content="Try a sample meeting. No sign-up or microphone needed.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=zoom4">
-<script defer src="site.js?v=zoom4"></script>
+<link rel="stylesheet" href="style.css?v=room5">
+<script defer src="site.js?v=room5"></script>
 </head>
 <body id="top">
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,27 +36,27 @@
 </header>
 <section class="hero wrap" aria-labelledby="headline">
   <div class="copy">
-    <h1 id="headline">Know what<br> to <em>say next.<svg viewBox="0 0 352 21" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#swash)" stroke="none" d="M1 17Q156 -14 348 12Q354 14 348 16Q160 1 5 21Z"/><defs><linearGradient id="swash"><stop stop-color="#ffa05e"/><stop offset=".47" stop-color="#f87487"/><stop offset="1" stop-color="#bd64cf"/></linearGradient></defs></svg></em></h1>
+    <h1 id="headline">Read the room.<br> Know <em>what to say.<svg viewBox="0 0 352 21" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#swash)" stroke="none" d="M1 17Q156 -14 348 12Q354 14 348 16Q160 1 5 21Z"/><defs><linearGradient id="swash"><stop stop-color="#ffa05e"/><stop offset=".47" stop-color="#f87487"/><stop offset="1" stop-color="#bd64cf"/></linearGradient></defs></svg></em></h1>
 
-    <p>Good Point checks your files and suggests a reply while you’re still on the call.</p>
+    <p>Spot a change in expression, check your files, and get a suggested reply during the call.</p>
   </div>
   <figure class="showcase">
     <div class="player" id="player">
-      <video id="walkthrough" aria-label="Sample Zoom call with Good Point" aria-describedby="visual-description" muted playsinline loop controls preload="none" poster="good-point-zoom.jpg">
-        <source media="(max-width: 620px)" src="good-point-zoom-mobile.mp4" type="video/mp4">
-        <source src="good-point-zoom.mp4" type="video/mp4">
-        <a href="good-point-zoom.mp4">Watch the 18-second walkthrough</a>
+      <video id="walkthrough" aria-label="Sample Zoom call with Good Point" aria-describedby="visual-description" muted playsinline loop controls preload="none" poster="good-point-zoom.jpg?v=room5">
+        <source media="(max-width: 620px)" src="good-point-zoom-mobile.mp4?v=room5" type="video/mp4">
+        <source src="good-point-zoom.mp4?v=room5" type="video/mp4">
+        <a href="good-point-zoom.mp4?v=room5">Watch the 22-second walkthrough</a>
       </video>
       <div class="controls" role="group" aria-label="Video controls" hidden>
         <button id="toggle" aria-label="Play video"><svg aria-hidden="true"><use href="#play"/></svg></button>
         <button id="volume" aria-label="Replay with sound"><svg aria-hidden="true"><use href="#silent"/></svg><span>Sound on</span></button>
-        <input aria-label="Seek video" id="seek" type="range" min="0" max="18" value="0" step="0.1">
-        <span class="timecode"><span id="elapsed">0:00</span> / 0:18</span>
+        <input aria-label="Seek video" id="seek" type="range" min="0" max="22" value="0" step="0.1">
+        <span class="timecode"><span id="elapsed">0:00</span> / 0:22</span>
         <button id="enlarge" aria-label="Full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
     </div>
     <figcaption><span>Simulated Zoom call</span><button class="text-link" data-demo>Try this call <svg aria-hidden="true"><use href="#arrow"/></svg></button></figcaption>
-    <p id="visual-description" class="sr-only">Maya asks Dan, “Why did expenses double in June?” Dan clicks Check claim in the Good Point window beside Zoom. He opens June expenses.csv and sees the annual insurance payment. He clicks Suggest reply, then says, “We paid the entire year’s insurance in June.”</p>
+    <p id="visual-description" class="sr-only">Maya asks Dan why expenses doubled in June. Good Point highlights her lowered brows and narrowed eyes. Dan says, “Well, let me think…” and clicks Check claim. He opens June expenses.csv, clicks Suggest reply, and collapses Good Point to a bar beside Zoom. He answers, “We paid the entire year’s insurance in June.”</p>
   </figure>
   <p class="compat"><svg aria-hidden="true"><use href="#monitor"/></svg> For Mac <span>·</span> Works with Zoom, Meet, and Teams</p>
 </section>
@@ -64,7 +64,7 @@
 <section class="how wrap" id="how" aria-labelledby="walk">
   <div class="section-head"><h2 id="walk">How it works</h2><p>From “let me check” to “here it is.”</p></div>
   <ol>
-    <li><span>01</span><h3>Follow the call</h3><p>With everyone’s permission, start a live transcript on your Mac. No meeting bot joins the guest list.</p></li>
+    <li><span>01</span><h3>Follow the call</h3><p>With everyone’s permission, start a transcript on your Mac. Turn on video to see facial cues, or tuck Good Point into a slim bar.</p></li>
     <li><span>02</span><h3>Check your files</h3><p>Pick a folder with your notes or spreadsheets. Ask a question and see which file backs up the answer.</p></li>
     <li><span>03</span><h3>Find the words</h3><p>Get a suggested reply based on the conversation so far. Read it, make it yours, or take the call in a different direction.</p></li>
   </ol>
@@ -108,6 +108,7 @@
   <div>
     <details><summary>Can I try it without joining a call?</summary><p>Yes. The browser demo uses a fictional conversation and sample figures. It needs no sign-in, microphone, camera, or access to your files.</p><button class="text-link" data-demo>Open the demo <svg><use href="#arrow"/></svg></button><button class="text-link" data-watch><svg><use href="#play"/></svg>Watch the short film · 17 sec</button></details>
     <details><summary>Which calls does it work with?</summary><p>Good Point runs on your Mac alongside Zoom, Google Meet, Teams, and other meeting apps. You can start with audio only or select a meeting window for video. Get everyone’s consent before you start.</p></details>
+    <details><summary>Can Good Point tell how someone feels?</summary><p>No. With video on, Good Point can highlight movements like lowered brows or narrowed eyes. A change can have many explanations. Use it as a prompt to check in.</p></details>
     <details id="data"><summary>What happens to my screen and files?</summary><p>Good Point searches your files on your Mac. Your AI service can receive relevant excerpts and file names, or a screenshot and recent transcript text for a screen question. If you enable room descriptions, the app sends a call image every ten seconds.</p><p>Good Point AI sends requests through Good Point and OpenRouter to OpenAI. Web searches use Exa. With your own API key, requests go directly to your chosen provider.</p></details>
     <details><summary>Does Good Point speak for me?</summary><p>No. Suggested replies appear on your screen. You choose what to say. Check important facts against their source before relying on a suggestion.</p></details>
     <details><summary>Do I need an AI account?</summary><p>You can try the demo, transcribe on your Mac, and use Good Point AI credits without a separate AI provider account. With the $49.99 option, you use your own provider account for AI features. Good Point AI credits are sold separately.</p></details>
@@ -118,17 +119,24 @@
 <footer class="wrap"><a href="#top" class="wordmark"><img src="mark.svg" alt="">Good Point</a><button class="pill small" data-demo>Try the demo <svg><use href="#arrow"/></svg></button></footer>
 <dialog id="demo" aria-labelledby="demo-title">
   <div class="dialog-top"><div class="from"><img src="mark.svg" alt=""> Good Point <span>Sample call</span></div>
+  <button id="fold" aria-label="Collapse to bar" title="Collapse to bar"><span>Collapse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M18 5v14"/></svg></button>
   <button aria-label="Close demo" class="close"><svg><use href="#close"/></svg></button></div>
   <div class="demo-inner">
     <h2 id="demo-title">Budget review</h2>
     <div class="quote"><div class="avatar"></div><div><b>Maya</b><p>“Dan, why did expenses double in June?”</p></div></div>
     <div class="choices" role="group" aria-label="Try a sample action">
       <button data-step="call">Transcript</button>
+      <button data-step="face">Face cues</button>
       <button data-step="files">Check claim</button>
       <button data-step="reply">Suggest reply</button>
     </div>
     <div aria-live="polite" class="panels">
       <div data-panel="call"><p><b>Maya</b> We budgeted $12,000 a month.</p><p><b>You</b> That’s right. May came in on budget.</p><p><b>Maya</b> But June was $24,000. Why did expenses double?</p></div>
+      <div data-panel="face" hidden>
+        <img src="maya-cues.jpg" alt="Tracking lines show Maya’s lowered brows and narrowed eyes." width="956" height="502" loading="lazy">
+        <b>Brows lowered · eyes narrowed</b>
+        <p>Try asking “Which part should we go over?”</p>
+      </div>
       <div data-panel="files" hidden>
         <table><caption><svg><use href="#folder"/></svg> June expenses.csv</caption>
           <thead><tr><th scope="col">Expense</th><th scope="col">May</th><th scope="col">June</th></tr></thead>
@@ -138,6 +146,17 @@
       <div data-panel="reply" hidden><p class="reply">“We paid the entire year’s insurance in June. Our usual monthly costs stayed at $12,000.”</p><button class="source" data-step="files"><svg><use href="#folder"/></svg> June expenses.csv <svg><use href="#chevron"/></svg></button></div>
     </div>
     <div class="demo-foot"><span>Fictional data · No mic or files accessed</span><button id="next" class="pill small">Check files</button></div>
+  </div>
+  <div class="meeting" hidden>
+    <div id="demo-bar" role="group" aria-label="Compact call controls">
+      <button id="unfold" aria-label="Expand Good Point" title="Expand Good Point"><img src="mark.svg" alt=""></button>
+      <small>Sample</small>
+      <button data-step="call" title="Transcript" aria-label="Transcript"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <button data-step="face" title="Face cues" aria-label="Face cues"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg></button>
+      <button data-step="reply" title="Suggest reply" aria-label="Suggest reply"><svg viewBox="0 0 24 24"><path d="M10 3c1 7 2 8 9 9-7 1-8 2-9 9-1-7-2-8-9-9 7-1 8-2 9-9ZM19 2v5m-2.5-2.5h5"/></svg></button>
+      <button data-step="files" title="Check claim" aria-label="Check claim"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></svg></button>
+      <button id="end-demo" aria-label="End sample call" title="End sample call">End</button>
+    </div>
   </div>
 </dialog>
 <dialog id="film" aria-label="The ceiling fan">

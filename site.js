@@ -37,10 +37,10 @@ function togglePlayback() {
   animate();
 }
 function updateTime() {
-  const t = Math.min(video.currentTime, 18);
+  const t = Math.min(video.currentTime, Number(seek.max));
   seek.value = String(t);
-  seek.style.setProperty("--progress", (100 * t / 18) + "%");
-  seek.setAttribute("aria-valuetext", Math.round(t) + " of 18 seconds");
+  seek.style.setProperty("--progress", (100 * t / Number(seek.max)) + "%");
+  seek.setAttribute("aria-valuetext", Math.round(t) + " of " + seek.max + " seconds");
   $("#elapsed").textContent = "0:" + String(Math.floor(t)).padStart(2, "0");
 }
 seek.oninput = () => {
@@ -87,7 +87,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && player.classList.contains("expanded")) expandInPage(false);
 });
 function poster() {
-  video.poster = phone.matches ? "good-point-zoom-mobile.jpg" : "good-point-zoom.jpg";
+  video.poster = phone.matches ? "good-point-zoom-mobile.jpg?v=room5" : "good-point-zoom.jpg?v=room5";
 }
 phone.addEventListener("change", () => {
   const at = video.currentTime;
@@ -112,8 +112,24 @@ if ("IntersectionObserver" in window) {
   animate();
 }
 
-const flow = { call: ["files","Check claim"], files: ["reply","Suggest reply"], reply: ["call","Start over"] };
+const flow = { call: ["face","See face cues"], face: ["files","Check claim"], files: ["reply","Suggest reply"], reply: ["compact","Collapse to bar"] };
+function fold(on) {
+  demo.classList.toggle("compact",on);
+  $(".meeting").hidden = !on;
+  $(".demo-inner").hidden = on;
+  $(".dialog-top").hidden = on;
+  demo.setAttribute("aria-label",on ? "Budget review in compact mode" : "Budget review");
+  if (on) demo.removeAttribute("aria-labelledby");
+  else demo.setAttribute("aria-labelledby","demo-title");
+  demo.scrollTop = 0;
+  if (demo.open) $(on ? "#unfold" : "#fold").focus();
+}
+$("#fold").onclick = () => fold(true);
+$("#unfold").onclick = () => fold(false);
+$("#end-demo").onclick = () => demo.close();
 function select(step) {
+  if (step === "compact") return fold(true);
+  if (demo.classList.contains("compact")) fold(false);
   for (const el of demo.querySelectorAll("[data-panel]")) el.hidden = el.dataset.panel !== step;
   for (const btn of demo.querySelectorAll(".choices button")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.step === step));
