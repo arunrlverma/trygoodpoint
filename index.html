@@ -10,7 +10,7 @@
 <meta property="og:title" content="Good Point — Know what to say next">
 <meta property="og:description" content="Try a sample meeting. No sign-up or microphone needed.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -27,7 +27,7 @@
 <main><div class="intro">
 <header class="wrap">
   <a class="wordmark" href="#top" aria-label="Good Point home"><img src="mark.svg" alt="">Good Point</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <button class="pill small" data-demo>Try the demo <svg><use href="#arrow"/></svg></button>
 </header>
 <section class="hero wrap" aria-labelledby="headline">
@@ -73,8 +73,34 @@
   <div class="wrap split">
     <h2>You decide what<br>to <em>share.</em></h2>
     <div><p>On supported Macs with macOS 26, Apple Speech can transcribe calls on your device. Choose audio only to leave your screen out of the call transcript.</p>
-    <p>When you ask for AI help, relevant text goes to OpenAI. That can include excerpts from folders you select. Cloud transcription through Deepgram is optional and sends audio to Deepgram.</p>
+    <p>When you ask for AI help, your chosen AI service receives relevant text, which can include excerpts from folders you select. If you choose cloud transcription, Deepgram receives the audio.</p>
     <a class="privacy-link" href="#data">More about screen sharing and data <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+<section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
+  <div class="section-head">
+    <div class="pricing-title"><h2 id="pricing-title">Pricing</h2><span>Coming soon</span></div>
+    <p>Both options include the Mac app. No monthly fee.</p>
+  </div>
+  <div class="plans">
+    <article>
+      <h3>Good Point AI</h3>
+      <p class="price"><strong>$5</strong> for 500 credits</p>
+      <p>Get suggested replies and fact checks without an API key. Buy more credits when you need them.</p>
+    </article>
+    <article>
+      <h3>Use your own API key</h3>
+      <p class="price"><strong>$49.99</strong> one time</p>
+      <p>Includes the Mac app’s source code. Bring a key from OpenAI, OpenRouter, or Fireworks and pay your provider directly.</p>
+    </article>
+  </div>
+  <div class="pricing-help">
+    <details id="credits">
+      <summary>How far do 500 credits go?</summary>
+      <p>One pack covers up to 500 suggested replies. Each successful AI request costs 1 credit, and a web search adds 2. A fact check that takes three requests and one search costs 5 credits.</p>
+      <p>Optional room descriptions can use a credit every ten seconds while enabled. There are no automatic top-ups.</p>
+    </details>
+    <button class="pill small" data-demo>Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
 </section>
 <section class="faq wrap split" id="faq" aria-labelledby="questions">
@@ -82,9 +108,10 @@
   <div>
     <details><summary>Can I try it without joining a call?</summary><p>Yes. The browser demo uses a fictional conversation and sample figures. It needs no sign-in, microphone, camera, or access to your files.</p><button class="text-link" data-demo>Open the demo <svg><use href="#arrow"/></svg></button></details>
     <details><summary>Which calls does it work with?</summary><p>Good Point runs on your Mac alongside Zoom, Google Meet, Teams, and other meeting apps. You can start with audio only or select a meeting window for video. Get everyone’s consent before you start.</p></details>
-    <details id="data"><summary>What happens to my screen and files?</summary><p>File search runs locally. Relevant excerpts and file names can go to OpenAI when you use them for a question or fact check. Screen questions can send a screenshot and recent transcript text. If you turn on room descriptions, a call image is sent to OpenAI every ten seconds. Share only your meeting window if you want to keep your notes off a shared display.</p></details>
+    <details id="data"><summary>What happens to my screen and files?</summary><p>Good Point searches your files on your Mac. Your AI service can receive relevant excerpts and file names, or a screenshot and recent transcript text for a screen question. If you enable room descriptions, the app sends a call image every ten seconds.</p><p>Good Point AI sends requests through Good Point and OpenRouter to OpenAI. Web searches use Exa. With your own API key, requests go directly to your chosen provider.</p></details>
     <details><summary>Does Good Point speak for me?</summary><p>No. Suggested replies appear on your screen. You choose what to say. Check important facts against their source before relying on a suggestion.</p></details>
-    <details><summary>Do I need an AI account?</summary><p>The demo and on-device transcription work without an AI account. Live AI answers require a supported ChatGPT connection or your own OpenAI API key. Your provider’s usage limits and charges may apply.</p></details>
+    <details><summary>Do I need an AI account?</summary><p>You can try the demo, transcribe on your Mac, and use Good Point AI credits without a separate AI provider account. With the $49.99 option, you use your own provider account for AI features. Good Point AI credits are sold separately.</p></details>
+    <details><summary>Can I use my ChatGPT subscription?</summary><p>ChatGPT sign-in isn’t available in the paid app. You can use Good Point AI credits or connect an API key. OpenAI bills API usage separately from ChatGPT subscriptions.</p></details>
   </div>
 </section>
 </main>

@@ -65,7 +65,7 @@ h1 svg{position:absolute;width:103%;left:1%;top:97%;height:.2em}
 .source:hover{background:#e9d9f3}
 .source svg:last-child{width:1em;margin-left:.25em}
 .scene .source{font-size:2.16cqw;border-radius:1.5cqw}
-.how,.split{padding-block:clamp(78px,7.6vw,110px)}
+.how,.split,.pricing{padding-block:clamp(78px,7.6vw,110px)}
 .section-head{align-items:baseline}
 .section-head p,.how li p,.split p{color:var(--muted);font-size:18px;line-height:1.58;letter-spacing:-.014em}
 .how ol{margin-top:56px;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
@@ -77,6 +77,19 @@ h1 svg{position:absolute;width:103%;left:1%;top:97%;height:.2em}
 #privacy{background:linear-gradient(115deg,#e5f1ff,#f4ecfb 63%,#fff0e5)}
 .split p+p{margin-top:16px}
 .privacy-link,.text-link{margin-top:23px;gap:8px;font-weight:550}
+.pricing{border-bottom:1px solid var(--line)}
+.pricing-title,.price{display:flex;align-items:center;gap:18px}
+.pricing-title span{font-size:14px;font-weight:550;letter-spacing:0;background:#f4eaf7;color:#694178;padding:5px 13px;border-radius:30px}
+.plans{margin-block:44px 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plans article{padding:clamp(28px,3.3vw,48px);border-radius:26px;background:linear-gradient(125deg,#ffefd9,#fbe7ee 70%,#f5e6f9)}
+.plans article+article{background:linear-gradient(125deg,#e4f2ff,#efebfd)}
+.price{align-items:baseline;gap:12px;color:#544861;margin:24px 0 16px;font-size:18px;letter-spacing:-.02em}
+.price strong{font:400 clamp(48px,5vw,72px)/1 var(--serif);color:var(--ink);letter-spacing:-.06em}
+.plans p:last-child{font-size:17px;letter-spacing:-.01em;color:#4f465d;max-width:46ch}
+.pricing-help{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
+.pricing-help #credits{border:0;max-width:60ch;flex:1}
+.pricing-help summary{justify-content:flex-start;gap:12px;padding:12px 0;font-size:17px}
+.pricing-help p{color:var(--muted);margin:4px 0 12px}
 details{border-bottom:1px solid var(--line);scroll-margin-top:32px}
 details:first-child{border-top:1px solid var(--line)}
 summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:22px;list-style:none;font-size:19px;letter-spacing:-.02em;font-weight:500;line-height:1.4;padding:22px 0}
@@ -121,13 +134,15 @@ tfoot{font-weight:650}
 .film-demo{width:100%;font-weight:550;gap:10px;justify-content:center;padding:16px}
 .film-demo:hover{background:#32283c}
 @media(max-width:1070px){
+ nav{gap:24px}
  .wrap{width:91%}.actions{gap:18px}.pill{font-size:16px;padding:16px 22px;gap:12px}
  .compat{font-size:13px;gap:6px}.copy>p:not(.compat){font-size:17px}
  .hero{gap:1%;padding-block:66px 90px}
  .how ol{gap:3.5%}
 }
 @media(max-width:850px){
- .wrap{width:88%}header{height:80px}nav{display:none}
+ .wrap{width:88%}header{height:80px}nav a:not([href="#pricing"]){display:none}
+ nav a{padding-block:12px}
  .hero{display:flex;flex-direction:column;text-align:center;gap:58px;padding:43px 0 81px}
  .copy{width:100%}h1{font-size:clamp(63px,11.3vw,89px)}
  .copy>p:not(.compat){width:96%;max-width:440px;margin:31px auto 25px;font-size:18px}
@@ -140,7 +155,16 @@ tfoot{font-weight:650}
  .how ol{margin-top:32px}.how li{position:relative;padding:24px 0 0 58px}
  .how h3{margin:0 0 11px}.how li span{position:absolute;left:0;top:20px}
  .split h2 br{display:none}.split h2 em:before{content:" "}
- .how,.split{padding-block:60px}
+ .how,.split,.pricing{padding-block:60px}
+ .plans{margin-block:28px 16px;gap:16px}
+ .plans p:last-child,.price{font-size:16px}
+}
+@media(max-width:700px){
+ .plans{grid-template-columns:1fr}
+ .plans article{padding:25px;border-radius:20px}
+ .price{margin:18px 0 12px}
+ .pricing-help{flex-direction:column;gap:12px}
+ .pricing-help details{width:100%}
 }
 @media(max-width:540px){
  .wrap{width:90%}.wordmark{font-size:24px;gap:6px}.wordmark img{width:31px}
@@ -161,6 +185,7 @@ tfoot{font-weight:650}
  .choices button{font-size:12px}.panels{font-size:15px;min-height:203px}
  .panels .reply{font-size:22px}table{font-size:13px}.demo-foot span{font-size:11px}
 }
+@media(max-width:400px){header .pill svg{display:none}nav{font-size:14px}}
 @media(max-width:360px){.actions{gap:10px}.watch{font-size:13px}.pill{font-size:14px;padding:14px}.wordmark{font-size:21px}.pill.small{padding:12px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
