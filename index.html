@@ -31,7 +31,7 @@
 <main><div class="intro">
 <header class="wrap">
   <a class="wordmark" href="#top" aria-label="Good Point home"><img src="mark.svg" alt="">Good Point</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://good-point-accounts-production.up.railway.app/account">Downloads</a></nav>
   <button class="pill small" data-demo>Try the demo <svg><use href="#arrow"/></svg></button>
 </header>
 <section class="hero wrap" aria-labelledby="headline">
@@ -58,13 +58,13 @@
     <figcaption><span>Simulated Zoom call</span><button class="text-link" data-demo>Try this call <svg aria-hidden="true"><use href="#arrow"/></svg></button></figcaption>
     <p id="visual-description" class="sr-only">Maya asks Dan why expenses doubled in June. Good Point highlights her lowered brows and narrowed eyes. Dan says, “Well, let me think…” and clicks Check claim. He opens June expenses.csv, clicks Suggest reply, and collapses Good Point to a bar beside Zoom. He answers, “We paid the entire year’s insurance in June.”</p>
   </figure>
-  <p class="compat"><svg aria-hidden="true"><use href="#monitor"/></svg> For Apple silicon Macs <span>·</span> Works with Zoom, Meet, and Teams</p>
+  <p class="compat"><svg aria-hidden="true"><use href="#monitor"/></svg> Apple silicon Macs <span>·</span> Windows 11 x64 preview</p>
 </section>
 </div>
 <section class="how wrap" id="how" aria-labelledby="walk">
   <div class="section-head"><h2 id="walk">How it works</h2><p>From “let me check” to “here it is.”</p></div>
   <ol>
-    <li><span>01</span><h3>Follow the call</h3><p>With everyone’s permission, start a transcript on your Mac. Turn on video to see facial cues, or tuck Good Point into a slim bar.</p></li>
+    <li><span>01</span><h3>Follow the call</h3><p>With everyone’s permission, start a transcript on your computer. Turn on video to see facial cues, or tuck Good Point into a slim bar.</p></li>
     <li><span>02</span><h3>Check your files</h3><p>Pick a folder with your notes or spreadsheets. Ask a question and see which file backs up the answer.</p></li>
     <li><span>03</span><h3>Find the words</h3><p>Get a suggested reply based on the conversation so far. Read it, make it yours, or take the call in a different direction.</p></li>
   </ol>
@@ -72,7 +72,7 @@
 <section id="privacy">
   <div class="wrap split">
     <h2>You decide what<br>to <em>share.</em></h2>
-    <div><p>On supported Macs with macOS 26, Apple Speech can transcribe calls on your device. Choose audio only to leave your screen out of the call transcript.</p>
+    <div><p>Transcribe calls on your device with Apple Speech on macOS 26 or built-in speech recognition in the Windows preview. Choose audio only to leave your screen out of the call transcript.</p>
     <p>When you ask for AI help, your chosen AI service receives relevant text, which can include excerpts from folders you select. If you choose cloud transcription, Deepgram receives the audio.</p>
     <a class="privacy-link" href="#data">More about screen sharing and data <svg><use href="#arrow"/></svg></a></div>
   </div>
@@ -80,23 +80,24 @@
 <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
   <div class="section-head">
     <div class="pricing-title"><h2 id="pricing-title">Pricing</h2><span>Coming soon</span></div>
-    <p>For Apple silicon Macs. No monthly fee.</p>
+    <p>Mac and Windows preview included. No monthly fee.</p>
   </div>
   <div class="plans">
     <article>
       <h3>Good Point AI</h3>
       <p class="price"><strong>$5</strong> for 500 credits</p>
-      <p>Get the Mac app and hosted replies without an API key. Buy more credits when you need them.</p>
+      <p>Get both apps and hosted replies without an API key. Buy more credits when you need them.</p>
       <a class="pill small purchase" data-sale="credits" hidden>Get 500 credits · $5</a>
     </article>
     <article>
       <h3>Use your own API key</h3>
       <p class="price"><strong>$49.99</strong> one time</p>
-      <p>Includes the Mac app’s source code. Bring a key from OpenAI, OpenRouter, or Fireworks and pay your provider directly.</p>
+      <p>Get both apps and the source code for Mac and Windows. Use your own OpenAI, OpenRouter, or Fireworks key.</p>
       <a class="pill small purchase" data-sale="desktop" hidden>Buy once · $49.99</a>
     </article>
   </div>
-  <p class="account-access" hidden><a data-account>Sign in for downloads and credits</a></p>
+  <p class="account-access">The Windows 11 x64 preview is unsigned. Windows may block installation.</p>
+  <p class="account-access">Already purchased? <a data-account href="https://good-point-accounts-production.up.railway.app/account">Sign in for downloads and credits</a></p>
   <div class="pricing-help">
     <details id="credits">
       <summary>How far do 500 credits go?</summary>
@@ -110,11 +111,12 @@
   <h2 id="questions">Questions?</h2>
   <div>
     <details><summary>Can I try it without joining a call?</summary><p>Yes. The browser demo uses a fictional conversation and sample figures. It needs no sign-in, microphone, camera, or access to your files.</p><button class="text-link" data-demo>Open the demo <svg><use href="#arrow"/></svg></button><button class="text-link" data-watch><svg><use href="#play"/></svg>Watch the short film · 17 sec</button></details>
-    <details><summary>Which calls does it work with?</summary><p>Good Point runs on your Mac alongside Zoom, Google Meet, Teams, and other meeting apps. You can start with audio only or select a meeting window for video. Get everyone’s consent before you start.</p></details>
+    <details><summary>Which version should I download?</summary><p>On an Apple silicon Mac, download the Mac app. On-device transcription requires macOS 26. On a Windows 11 x64 PC, choose Preview 3. The Windows installer is unsigned and live meeting tests are still pending. Try a practice call first.</p><p><a href="https://good-point-accounts-production.up.railway.app/account">Sign in with your purchase email</a> to download either app. The $49.99 purchase also includes separate Mac and Windows source ZIPs.</p></details>
+    <details><summary>Which calls does it work with?</summary><p>Good Point runs alongside Zoom, Google Meet, Teams, and other meeting apps. You can start with audio only or select a meeting window for video. Get everyone’s consent before you start.</p></details>
     <details><summary>Can Good Point tell how someone feels?</summary><p>No. With video on, Good Point can highlight movements like lowered brows or narrowed eyes. A change can have many explanations. Use it as a prompt to check in.</p></details>
-    <details id="data"><summary>What happens to my screen and files?</summary><p>Good Point searches your files on your Mac. Your AI service can receive relevant excerpts and file names, or a screenshot and recent transcript text for a screen question. If you enable room descriptions, the app sends a call image every ten seconds.</p><p>Good Point AI sends requests through Good Point and OpenRouter to OpenAI. Web searches use Exa. With your own API key, requests go directly to your chosen provider.</p></details>
+    <details id="data"><summary>What happens to my screen and files?</summary><p>Good Point searches the folders you select on your computer. Your AI service can receive relevant excerpts and file names, or a screenshot and recent transcript text for a screen question. If you enable room descriptions, the app sends a call image every ten seconds.</p><p>Good Point AI sends requests through Good Point and OpenRouter to OpenAI. Web searches use Exa. With your own API key, requests go directly to your chosen provider.</p></details>
     <details><summary>Does Good Point speak for me?</summary><p>No. Suggested replies appear on your screen. You choose what to say. Check important facts against their source before relying on a suggestion.</p></details>
-    <details><summary>Do I need an AI account?</summary><p>You can try the demo, transcribe on your Mac, and use Good Point AI credits without a separate AI provider account. With the $49.99 option, you use your own provider account for AI features. Good Point AI credits are sold separately.</p></details>
+    <details><summary>Do I need an AI account?</summary><p>You can try the demo, transcribe on your device, and use Good Point AI credits without a separate AI provider account. With the $49.99 option, you use your own provider account for AI features. Good Point AI credits are sold separately.</p></details>
     <details><summary>Can I use my ChatGPT subscription?</summary><p>ChatGPT sign-in isn’t available in the paid app. You can use Good Point AI credits or connect an API key. OpenAI bills API usage separately from ChatGPT subscriptions.</p></details>
   </div>
 </section>
