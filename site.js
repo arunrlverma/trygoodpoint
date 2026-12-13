@@ -166,14 +166,17 @@ for (const dialog of [demo,film,preview].filter(Boolean)) {
     animate();
   });
 }
+function openDemo(step = "call") {
+  if (film.open) film.close();
+  select(step);
+  demo.showModal();
+  animate();
+}
 document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   if (button.hasAttribute("data-demo")) {
-    if (film.open) film.close();
-    select(button.dataset.demo || "call");
-    demo.showModal();
-    animate();
+    openDemo(button.dataset.demo || "call");
   } else if (button.hasAttribute("data-watch")) {
     film.showModal();
     animate();
@@ -186,6 +189,10 @@ document.addEventListener("click", event => {
 });
 $(".privacy-link").onclick = () => { $("#data").open = true; };
 if (location.hash === "#data") $("#data").open = true;
+if (location.hash === "#try-demo") {
+  openDemo();
+  history.replaceState(null,"",location.pathname+location.search);
+}
 
 // Checkout and release eligibility are enforced again on the account service.
 async function loadAvailability() {

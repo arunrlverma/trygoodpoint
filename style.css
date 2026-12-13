@@ -259,3 +259,9 @@ tfoot{font-weight:650}
 .measurement div{display:flex;gap:10px}
 .measurement .pill{flex:1}
 .stop-measurement{display:block;margin:0 auto 24px;text-decoration:underline;color:var(--muted);font-size:14px}
+
+/* More detail without expanding the homepage overview. */
+.tour-link{display:flex;align-items:center;gap:10px;width:fit-content;margin:32px auto 0;font-size:17px;letter-spacing:-.02em;font-weight:550;color:var(--ink);border-bottom:1px solid #8b688e;padding:8px 0}
+.tour-link:hover{color:var(--plum)}
+@media(min-width:851px) and (max-width:1000px){header nav{gap:17px;font-size:14px}header .wordmark{font-size:26px;gap:7px}header .wordmark img{width:35px}}
+@media(min-width:620px) and (max-width:850px){header nav a[href="tour.html"]{display:block}}
