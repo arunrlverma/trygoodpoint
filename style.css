@@ -115,7 +115,7 @@ body:has(.player.expanded){overflow:hidden}
 .plans article+article{background:linear-gradient(125deg,#e4f2ff,#efebfd)}
 .price{align-items:baseline;gap:12px;color:#544861;margin:24px 0 16px;font-size:18px;letter-spacing:-.02em}
 .price strong{font:400 clamp(48px,5vw,72px)/1 var(--serif);color:var(--ink);letter-spacing:-.06em}
-.plans p:last-child{font-size:17px;letter-spacing:-.01em;color:#4f465d;max-width:46ch}
+.plans p:not(.price){font-size:17px;letter-spacing:-.01em;color:#4f465d;max-width:46ch}
 .pricing-help{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
 .pricing-help #credits{border:0;max-width:60ch;flex:1}
 .pricing-help summary{justify-content:flex-start;gap:12px;padding:12px 0;font-size:17px}
@@ -179,7 +179,7 @@ tfoot{font-weight:650}
  .split h2 br{display:none}.split h2 em:before{content:" "}
  .how,.split,.pricing{padding-block:60px}
  .plans{margin-block:28px 16px;gap:16px}
- .plans p:last-child,.price{font-size:16px}
+ .plans p:not(.price),.price{font-size:16px}
 }
 @media(max-width:700px){
  .plans{grid-template-columns:1fr}
@@ -232,3 +232,10 @@ tfoot{font-weight:650}
  .meeting{background-position:35% center;padding:8px}
 }
 @media(max-width:380px){#demo .from span{display:none}}
+
+.pricing [hidden]{display:none!important}
+.plans article{display:flex;flex-direction:column;align-items:flex-start}
+.plans p:not(.price){flex:1}
+.plans a.purchase{margin-top:24px}
+.account-access{font-size:16px;margin:0 0 22px}
+.account-access a{text-underline-offset:4px;text-decoration:underline}

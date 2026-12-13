@@ -170,3 +170,40 @@ document.addEventListener("click", event => {
 });
 $(".privacy-link").onclick = () => { $("#data").open = true; };
 if (location.hash === "#data") $("#data").open = true;
+
+// Checkout and release eligibility are enforced again on the account service.
+async function loadAvailability() {
+  const accounts = "https://good-point-accounts-production.up.railway.app";
+  const offers = document.querySelectorAll("[data-sale]");
+  const recovery = document.querySelector("[data-account]");
+  const label = document.querySelector(".pricing-title span");
+  if (!offers.length || !recovery || !label) return;
+  try {
+    const result = await fetch(accounts + "/healthz", {
+      credentials: "omit", redirect: "error", cache: "no-store", referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!result.ok) return;
+    const {ok, sales} = await result.json();
+    if (ok !== true || !["all", "desktop", "paused"].includes(sales)) return;
+    recovery.href = accounts + "/account";
+    recovery.parentElement.hidden = false;
+    label.textContent = sales === "paused" ? "Sales paused" : sales === "desktop" ? "Desktop available" : "Available now";
+    for (const link of offers) {
+      const sku = link.dataset.sale;
+      if (sku === "desktop" ? sales !== "paused" : sku === "credits" && sales === "all") {
+        link.href = accounts + "/buy/" + sku;
+        link.hidden = false;
+      }
+    }
+    if (sales === "desktop") {
+      const note = document.createElement("p");
+      note.textContent = "Hosted credits coming soon";
+      note.className = "purchase";
+      document.querySelector('[data-sale="credits"]').parentElement.append(note);
+    }
+  } catch {
+    // Visitors can still use the interactive demo while the store is offline.
+  }
+}
+loadAvailability();
