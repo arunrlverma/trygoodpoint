@@ -239,7 +239,7 @@ function offerMeasurement(accounts) {
   const optedOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
   if (location.origin !== "https://trygoodpoint.com" || params.get("utm_source") !== "meta" ||
       params.get("utm_medium") !== "paid_social" ||
-      !["ask_dan","on_mute","ship_friday","slide_86"].includes(params.get("utm_content")) ||
+      !["ask_dan","on_mute","ship_friday","slide_86","no_setup_fee","never_said_friday","last_slide"].includes(params.get("utm_content")) ||
       params.get("utm_campaign") !== "gp_calls_01" || !/^[A-Za-z0-9_-]{12,512}$/.test(click || "") || optedOut()) return;
   const endpoint = accounts + "/ad-event";
   const prompt = document.createElement("aside");
