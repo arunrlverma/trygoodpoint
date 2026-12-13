@@ -38,7 +38,7 @@
   <div class="copy">
     <h1 id="headline">Read the room.<br> Know <em>what to say.<svg viewBox="0 0 352 21" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#swash)" stroke="none" d="M1 17Q156 -14 348 12Q354 14 348 16Q160 1 5 21Z"/><defs><linearGradient id="swash"><stop stop-color="#ffa05e"/><stop offset=".47" stop-color="#f87487"/><stop offset="1" stop-color="#bd64cf"/></linearGradient></defs></svg></em></h1>
 
-    <p>Spot a change in expression, check your files, and get a suggested reply during the call.</p>
+    <p>Get a live transcript, spot changes in expression and pull up answers from your own files while you talk.</p>
   </div>
   <figure class="showcase">
     <div class="player" id="player">
@@ -62,38 +62,38 @@
 </section>
 </div>
 <section class="how wrap" id="how" aria-labelledby="walk">
-  <div class="section-head"><h2 id="walk">How it works</h2><p>From “let me check” to “here it is.”</p></div>
-  <ol>
-    <li><span>01</span><h3>Follow the call</h3><p>With everyone’s permission, start a transcript on your computer. Turn on video to see facial cues, or tuck Good Point into a slim bar.</p></li>
-    <li><span>02</span><h3>Check your files</h3><p>Pick a folder with your notes or spreadsheets. Ask a question and see which file backs up the answer.</p></li>
-    <li><span>03</span><h3>Find the words</h3><p>Get a suggested reply based on the conversation so far. Read it, make it yours, or take the call in a different direction.</p></li>
+  <div class="section-head"><h2 id="walk">How it works</h2><p>Works alongside Zoom, Google Meet and Teams.</p></div>
+  <ol role="list">
+    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4zM6.5 9h11m-11 4H14"/></svg></span><h3>What did I miss?</h3><p>Follow the live transcript, revisit a price or deadline, and get a suggested reply based on what’s just been said.</p></li>
+    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7 9l3-1m4 1h3m-8 2.5v.3m6-.3v.3M8.5 15c1.7 2 5.3 2 7 0"/></svg></span><h3>How did that land?</h3><p>Pick someone on screen to follow changes in expression, like a raised brow or pressed lips. See when the call’s tone shifted and what was said at the time.</p></li>
+    <li><span aria-hidden="true"><svg><use href="#folder"/></svg></span><h3>Can I back that up?</h3><p>Connect your notes, spreadsheets or a private code repository on your computer. Ask a question or check a claim and see the source behind the answer.</p></li>
   </ol>
 </section>
 <section id="privacy">
   <div class="wrap split">
-    <h2>You decide what<br>to <em>share.</em></h2>
-    <div><p>Transcribe calls on your device with Apple Speech on macOS 26 or built-in speech recognition in the Windows preview. Choose audio only to leave your screen out of the call transcript.</p>
-    <p>When you ask for AI help, your chosen AI service receives relevant text, which can include excerpts from folders you select. If you choose cloud transcription, Deepgram receives the audio.</p>
-    <a class="privacy-link" href="#data">More about screen sharing and data <svg><use href="#arrow"/></svg></a></div>
+    <h2>Private by<br> <em>nature.</em></h2>
+    <div><p>Transcription, facial cues, tone tracking and file search can all run on your computer. No bot joins your call, and your folders stay on your device.</p>
+    <p>AI answers, fact checks and suggested replies go online. Your AI provider receives relevant parts of the conversation and, when a file matches, short excerpts and file names.</p>
+    <a class="privacy-link" href="#data">What leaves my computer? <svg><use href="#arrow"/></svg></a></div>
   </div>
 </section>
 <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
   <div class="section-head">
-    <div class="pricing-title"><h2 id="pricing-title">Pricing</h2><span>Coming soon</span></div>
-    <p>Mac and Windows preview included. No monthly fee.</p>
+    <div class="pricing-title"><h2 id="pricing-title">Pricing</h2><span>One-time purchases</span></div>
+    <p>Mac app and Windows preview included. No subscription.</p>
   </div>
   <div class="plans">
     <article>
-      <h3>Good Point AI</h3>
+      <h3>Hosted service</h3>
       <p class="price"><strong>$5</strong> for 500 credits</p>
-      <p>Get both apps and hosted replies without an API key. Buy more credits when you need them.</p>
-      <a class="pill small purchase" data-sale="credits" hidden>Get 500 credits · $5</a>
+      <p>Get answers, fact checks and suggested replies without setting up an API key. Buy more credits when you need them.</p>
+      <a class="pill small purchase" data-sale="credits" hidden>Start with 500 credits</a>
     </article>
     <article>
-      <h3>Use your own API key</h3>
-      <p class="price"><strong>$49.99</strong> one time</p>
-      <p>Get both apps and the source code for Mac and Windows. Use your own OpenAI, OpenRouter, or Fireworks key.</p>
-      <a class="pill small purchase" data-sale="desktop" hidden>Buy once · $49.99</a>
+      <h3>Lifetime license</h3>
+      <p class="price"><strong>$49.99</strong> once</p>
+      <p>Buy once and keep both apps and their full source code. Use your own API key for AI features and pay your provider directly.</p>
+      <a class="pill small purchase" data-sale="desktop" hidden>Get the apps + source</a>
     </article>
   </div>
   <p class="account-access">The Windows 11 x64 preview is unsigned. Windows may block installation.</p>
@@ -113,11 +113,12 @@
     <details><summary>Can I try it without joining a call?</summary><p>Yes. The browser demo uses a fictional conversation and sample figures. It needs no sign-in, microphone, camera, or access to your files.</p><button class="text-link" data-demo>Open the demo <svg><use href="#arrow"/></svg></button><button class="text-link" data-watch><svg><use href="#play"/></svg>Watch the short film · 17 sec</button></details>
     <details><summary>Which version should I download?</summary><p>On an Apple silicon Mac, download the Mac app. On-device transcription requires macOS 26. On a Windows 11 x64 PC, choose Preview 3. The Windows installer is unsigned and live meeting tests are still pending. Try a practice call first.</p><p><a href="https://good-point-accounts-production.up.railway.app/account">Sign in with your purchase email</a> to download either app. The $49.99 purchase also includes separate Mac and Windows source ZIPs.</p></details>
     <details><summary>Which calls does it work with?</summary><p>Good Point runs alongside Zoom, Google Meet, Teams, and other meeting apps. You can start with audio only or select a meeting window for video. Get everyone’s consent before you start.</p></details>
-    <details><summary>Can Good Point tell how someone feels?</summary><p>No. With video on, Good Point can highlight movements like lowered brows or narrowed eyes. A change can have many explanations. Use it as a prompt to check in.</p></details>
-    <details id="data"><summary>What happens to my screen and files?</summary><p>Good Point searches the folders you select on your computer. Your AI service can receive relevant excerpts and file names, or a screenshot and recent transcript text for a screen question. If you enable room descriptions, the app sends a call image every ten seconds.</p><p>Good Point AI sends requests through Good Point and OpenRouter to OpenAI. Web searches use Exa. With your own API key, requests go directly to your chosen provider.</p></details>
+    <details><summary>Can Good Point tell how someone feels?</summary><p>A raised brow could mean surprise, curiosity or something else entirely. Good Point shows visible changes and estimates the tone of the conversation from the words people use. Only the person can tell you how they feel.</p></details>
+    <details id="data"><summary>What leaves my computer?</summary><p>On-device transcription, facial cues and tone tracking run locally. If you choose cloud transcription, Deepgram receives the audio. Sign-in and purchase checks also need an internet connection.</p><p>When you ask for AI help, your question and relevant transcript text go to your AI service. Folder search happens on your computer. A request can include up to four matching excerpts and their file names. You can review those excerpts with the answer.</p><p>Screen questions can include a screenshot. If you turn on room descriptions, the app sends an image of the meeting every ten seconds.</p><p>The hosted service routes AI requests through Good Point and OpenRouter to OpenAI. Hosted web searches use Exa. With your own API key, requests go to the provider you choose.</p></details>
     <details><summary>Does Good Point speak for me?</summary><p>No. Suggested replies appear on your screen. You choose what to say. Check important facts against their source before relying on a suggestion.</p></details>
-    <details><summary>Do I need an AI account?</summary><p>You can try the demo, transcribe on your device, and use Good Point AI credits without a separate AI provider account. With the $49.99 option, you use your own provider account for AI features. Good Point AI credits are sold separately.</p></details>
-    <details><summary>Can I use my ChatGPT subscription?</summary><p>ChatGPT sign-in isn’t available in the paid app. You can use Good Point AI credits or connect an API key. OpenAI bills API usage separately from ChatGPT subscriptions.</p></details>
+    <details><summary>Do I need an AI account?</summary><p>For the hosted service, sign in with your purchase email. You don’t need a separate AI account or API key. You can use on-device transcription and follow conversation cues without spending credits.</p></details>
+    <details><summary>What does the lifetime license include?</summary><p>One $49.99 purchase gives you lifetime use of the Mac and Windows versions you download, plus the full desktop source code for both. Connect your own OpenAI, OpenRouter or Fireworks key for AI features. Your provider bills you for usage. Hosted credits are sold separately.</p></details>
+    <details><summary>Can I use my ChatGPT subscription?</summary><p>ChatGPT sign-in isn’t available in the paid app. You can use hosted credits or use your own API key with the lifetime license. OpenAI bills API usage separately from ChatGPT subscriptions.</p></details>
   </div>
 </section>
 </main>
