@@ -239,3 +239,9 @@ tfoot{font-weight:650}
 .plans a.purchase{margin-top:24px}
 .account-access{font-size:16px;margin:0 0 22px}
 .account-access a{text-underline-offset:4px;text-decoration:underline}
+
+.measurement{position:fixed;bottom:18px;right:18px;width:min(440px,calc(100vw - 36px));max-height:78vh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 7px 40px #211a3222;z-index:8;font-size:15px}
+.measurement p{margin:7px 0 15px;color:var(--muted)}
+.measurement div{display:flex;gap:10px}
+.measurement .pill{flex:1}
+.stop-measurement{display:block;margin:0 auto 24px;text-decoration:underline;color:var(--muted);font-size:14px}

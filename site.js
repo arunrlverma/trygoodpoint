@@ -184,7 +184,7 @@ async function loadAvailability() {
       signal: AbortSignal.timeout(9000)
     });
     if (!result.ok) return;
-    const {ok, sales} = await result.json();
+    const {ok, sales, measurement} = await result.json();
     if (ok !== true || !["all", "desktop", "paused"].includes(sales)) return;
     recovery.href = accounts + "/account";
     recovery.parentElement.hidden = false;
@@ -196,6 +196,7 @@ async function loadAvailability() {
         link.hidden = false;
       }
     }
+    if (measurement === true && sales !== "paused") offerMeasurement(accounts);
     if (sales === "desktop") {
       const note = document.createElement("p");
       note.textContent = "Hosted credits coming soon";
@@ -207,3 +208,69 @@ async function loadAvailability() {
   }
 }
 loadAvailability();
+
+// Ads use first-party, affirmative opt-in only. No third-party scripts or page scraping.
+function offerMeasurement(accounts) {
+  const params = new URLSearchParams(location.search);
+  const click = params.get("fbclid");
+  const optedOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+  if (location.origin !== "https://trygoodpoint.com" || params.get("utm_source") !== "meta" ||
+      params.get("utm_medium") !== "paid_social" ||
+      !["ask_dan","on_mute","ship_friday","slide_86"].includes(params.get("utm_content")) ||
+      params.get("utm_campaign") !== "gp_calls_01" || !/^[A-Za-z0-9_-]{12,512}$/.test(click || "") || optedOut()) return;
+  const endpoint = accounts + "/ad-event";
+  const prompt = document.createElement("aside");
+  prompt.setAttribute("aria-label","Optional ad measurement");
+  prompt.className = "measurement";
+  prompt.innerHTML = '<b>Allow ad measurement?</b><p>We can share this visit, demo activity, checkout and purchase amount with Meta using your ad click ID and browser type. An optional checkout cookie lasts one hour. We never send call content or files to Meta.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
+  document.body.append(prompt);
+  const [no,yes] = prompt.querySelectorAll("button");
+  no.onclick = () => prompt.remove();
+  yes.onclick = () => {
+    prompt.remove();
+    let active = true;
+    const sent = new Set(), seen = new Set();
+    const stop = document.createElement("button");
+    stop.textContent = "Stop ad measurement";
+    stop.className = "stop-measurement";
+    document.querySelector("footer").after(stop);
+    const send = kind => fetch(endpoint,{method:"POST",body:new URLSearchParams({kind,click,consent:"allow-v1"}),
+      credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+    let chain = Promise.resolve();
+    function once(kind) {
+      if (!active || optedOut() || sent.has(kind)) return;
+      sent.add(kind);
+      chain = chain.then(()=> active && !optedOut() ? send(kind) : undefined);
+    }
+    stop.onclick = () => {
+      active = false;
+      chain.then(()=>send("withdraw"));
+      stop.textContent = "Ad measurement stopped for this visit";
+      stop.disabled = true;
+    };
+    once("ViewContent");
+    document.addEventListener("click", e => {
+      if (!e.isTrusted || !active || optedOut()) return;
+      const button = e.target.closest("button");
+      if (button?.hasAttribute("data-demo") && demo.open) once("DemoStarted");
+      if (demo.open && sent.has("DemoStarted") && button?.dataset.step) {
+        seen.add(button.dataset.step);
+        if (button.dataset.step === "face") once("DemoCueTried");
+        if (seen.has("files") && seen.has("reply")) once("DemoCompleted");
+      }
+      const link = e.target.closest("a[data-sale]");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented ||
+          link.href !== accounts + "/buy/" + link.dataset.sale || !["credits","desktop"].includes(link.dataset.sale)) return;
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = endpoint;
+      for (const [name,value] of Object.entries({kind:"handoff",click,consent:"allow-v1",sku:link.dataset.sale})) {
+        const input = document.createElement("input");
+        input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+      }
+      document.body.append(form);
+      form.submit();
+      e.preventDefault();
+    });
+  };
+}
