@@ -207,7 +207,7 @@ async function loadAvailability() {
       signal: AbortSignal.timeout(9000)
     });
     if (!result.ok) return;
-    const {ok, sales, measurement} = await result.json();
+    const {ok, sales, measurement, siteCounts} = await result.json();
     if (ok !== true || !["all", "desktop", "paused"].includes(sales)) return;
     recovery.href = accounts + "/account";
     recovery.parentElement.hidden = false;
@@ -226,11 +226,12 @@ async function loadAvailability() {
       note.className = "purchase";
       document.querySelector(".credit-options").replaceChildren(note);
     }
+    return siteCounts === true;
   } catch {
     // Visitors can still use the interactive demo while the store is offline.
   }
 }
-loadAvailability();
+const gpCountsReady = loadAvailability();
 
 // Ads use first-party, affirmative opt-in only. No third-party scripts or page scraping.
 function offerMeasurement(accounts) {
