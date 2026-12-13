@@ -35,6 +35,9 @@ h1 svg{position:absolute;width:101%;height:.17em;left:2%;top:97%}
 .hero .copy p{margin:23px auto 0;color:var(--muted);font-size:clamp(17px,1.45vw,21px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance}
 .showcase{margin:clamp(23px,3.1vh,36px) auto 0;width:min(100%,clamp(760px,150vh - 350px,1100px));position:relative}
 .player{border-radius:24px;overflow:hidden;background:#191720;position:relative;box-shadow:0 22px 48px -19px #42284352,0 3px 10px #43284215}
+#play-cover:not([hidden]){position:absolute;left:50%;top:calc(50% - 22px);transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#211a32e8;color:#fff;box-shadow:0 4px 24px #1d143040;border:2px solid #ffffffba}
+#play-cover svg{width:29px;height:29px;margin-left:3px}
+#play-cover:focus-visible{outline-color:#f9b985}
 #walkthrough{width:100%;display:block;aspect-ratio:16/9;cursor:pointer;object-fit:contain}
 .player:is(:fullscreen,.expanded){display:flex;flex-direction:column;border-radius:0;background:black}
 .player:is(:fullscreen,.expanded) #walkthrough{flex:1;min-height:0}

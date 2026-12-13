@@ -10,8 +10,10 @@
 <meta property="og:title" content="Good Point — Your AI assistant for video calls">
 <meta property="og:description" content="Get live transcripts, facial cues and answers from your files. Try a sample call without signing up.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=tour1">
-<script defer src="site.js?v=traffic1"></script>
+<link rel="preload" as="image" href="good-point-zoom-mobile.jpg?v=room5" media="(max-width: 620px)">
+<link rel="preload" as="image" href="good-point-zoom.jpg?v=room5" media="(min-width: 621px)">
+<link rel="stylesheet" href="style.css?v=mobile2">
+<script defer src="site.js?v=mobile2"></script>
 <script defer src="counts.js?v=gp1"></script>
 </head>
 <body id="top">
@@ -43,11 +45,12 @@
   </div>
   <figure class="showcase">
     <div class="player" id="player">
-      <video id="walkthrough" aria-label="Sample Zoom call with Good Point" aria-describedby="visual-description" muted playsinline loop controls preload="none" poster="good-point-zoom.jpg?v=room5">
+      <video id="walkthrough" aria-label="Sample Zoom call with Good Point" aria-describedby="visual-description" muted playsinline loop controls preload="none">
         <source media="(max-width: 620px)" src="good-point-zoom-mobile.mp4?v=room5" type="video/mp4">
         <source src="good-point-zoom.mp4?v=room5" type="video/mp4">
         <a href="good-point-zoom.mp4?v=room5">Watch the 22-second walkthrough</a>
       </video>
+      <button id="play-cover" aria-label="Play the 22-second walkthrough" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
       <div class="controls" role="group" aria-label="Video controls" hidden>
         <button id="toggle" aria-label="Play video"><svg aria-hidden="true"><use href="#play"/></svg></button>
         <button id="volume" aria-label="Replay with sound"><svg aria-hidden="true"><use href="#silent"/></svg><span>Sound on</span></button>
@@ -67,19 +70,19 @@
   <ol role="list">
     <li>
       <a class="shot shot-transcript" href="good-point-transcript.png" aria-label="Enlarge live transcript preview" aria-haspopup="dialog">
-        <img src="good-point-transcript.png" alt="The live transcript highlights a question about why June expenses doubled." width="812" height="1008" loading="lazy" decoding="async">
+        <img src="good-point-transcript.webp" onerror="this.onerror=null; this.src='good-point-transcript.png?v=retry1'" alt="The live transcript highlights a question about why June expenses doubled." width="812" height="1008" loading="lazy" decoding="async">
       </a>
       <h3>Live transcript</h3><p>Catch a missed detail or get a suggested reply.</p>
     </li>
     <li>
       <a class="shot shot-cues" href="good-point-cues.png" aria-label="Enlarge facial cues preview" aria-haspopup="dialog">
-        <img src="good-point-cues.png" alt="The face overlay marks lowered brows and narrowed eyes during the question." width="812" height="726" loading="lazy" decoding="async">
+        <img src="good-point-cues.webp" onerror="this.onerror=null; this.src='good-point-cues.png?v=retry1'" alt="The face overlay marks lowered brows and narrowed eyes during the question." width="812" height="726" loading="lazy" decoding="async">
       </a>
       <h3>Facial cues</h3><p>See changes in expression and track the call’s tone.</p>
     </li>
     <li>
       <a class="shot shot-files" href="good-point-files.png" aria-label="Enlarge file search preview" aria-haspopup="dialog">
-        <img src="good-point-files.png" alt="Good Point shows the annual insurance charge in June expenses.csv." width="812" height="1008" loading="lazy" decoding="async">
+        <img src="good-point-files.webp" onerror="this.onerror=null; this.src='good-point-files.png?v=retry1'" alt="Good Point shows the annual insurance charge in June expenses.csv." width="812" height="1008" loading="lazy" decoding="async">
       </a>
       <h3>File search</h3><p>Check claims against your notes, spreadsheets or code.</p>
     </li>

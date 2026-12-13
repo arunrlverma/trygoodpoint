@@ -11,7 +11,9 @@ const enlarge = $("#enlarge");
 const seek = $("#seek");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(max-width: 620px)");
-let paused = reduceMotion.matches || !!navigator.connection?.saveData;
+const playCover = $("#play-cover");
+const tapToPlay = () => phone.matches || reduceMotion.matches || !!navigator.connection?.saveData;
+let paused = tapToPlay();
 let onScreen = false;
 let requested = 0;
 function icon(button, label, name) {
@@ -21,6 +23,7 @@ function icon(button, label, name) {
 }
 function reflectPlayback() {
   const stopped = video.paused || video.ended;
+  playCover.hidden = !stopped || video.currentTime > 0;
   icon(toggle, video.ended ? "Replay video" : stopped ? "Play video" : "Pause video", stopped ? "play" : "pause");
   icon(volume, video.muted ? "Replay with sound" : "Mute video", video.muted ? "silent" : "sound");
   volume.querySelector("span").textContent = video.muted ? "Sound on" : "Mute";
@@ -60,7 +63,7 @@ volume.onclick = () => {
   }
   reflectPlayback();
 };
-toggle.onclick = video.onclick = togglePlayback;
+toggle.onclick = video.onclick = playCover.onclick = togglePlayback;
 video.onplay = video.onpause = video.onvolumechange = reflectPlayback;
 video.onended = () => { paused = true; reflectPlayback(); };
 video.ontimeupdate = updateTime;
@@ -92,12 +95,13 @@ function poster() {
 }
 phone.addEventListener("change", () => {
   const at = video.currentTime;
+  if (!at && tapToPlay()) paused = true;
   poster();
   video.load();
   if (at) video.currentTime = at;
   animate();
 });
-reduceMotion.addEventListener("change", () => { paused = reduceMotion.matches; animate(); });
+reduceMotion.addEventListener("change", () => { paused = tapToPlay(); animate(); });
 document.addEventListener("visibilitychange", animate);
 poster();
 video.controls = false;
