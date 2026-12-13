@@ -1,5 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const demo = $("#demo");
+const preview = $("#preview");
 const film = $("#film");
 const movie = $("#movie");
 const player = $("#player");
@@ -26,7 +27,7 @@ function reflectPlayback() {
 }
 function animate() {
   const sequence = ++requested;
-  if (paused || !onScreen || document.hidden || demo.open || film.open) video.pause();
+  if (paused || !onScreen || document.hidden || demo.open || film.open || preview?.open) video.pause();
   else video.play().catch(() => {
     if (sequence === requested) { paused = true; reflectPlayback(); }
   });
@@ -138,7 +139,22 @@ function select(step) {
   $("#next").dataset.step = next;
   $("#next").textContent = label;
 }
-for (const dialog of [demo,film]) {
+if (preview && typeof preview.showModal === "function") {
+  for (const link of document.querySelectorAll(".shot")) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const image = link.querySelector("img");
+      const enlarged = preview.querySelector("img");
+      $("#preview-title").textContent = link.closest("li").querySelector("h3").textContent;
+      enlarged.src = image.src;
+      enlarged.alt = image.alt;
+      preview.showModal();
+      animate();
+    });
+  }
+}
+for (const dialog of [demo,film,preview].filter(Boolean)) {
   dialog.querySelector(".close").onclick = () => dialog.close();
   dialog.addEventListener("click", e => {
     if (e.target !== dialog) return;

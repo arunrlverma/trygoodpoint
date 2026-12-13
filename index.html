@@ -10,8 +10,8 @@
 <meta property="og:title" content="Good Point — Your AI assistant for video calls">
 <meta property="og:description" content="Get live transcripts, facial cues and answers from your files. Try a sample call without signing up.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=ad1">
-<script defer src="site.js?v=ad1"></script>
+<link rel="stylesheet" href="style.css?v=panels1">
+<script defer src="site.js?v=panels1"></script>
 </head>
 <body id="top">
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -64,9 +64,24 @@
 <section class="how wrap" id="how" aria-labelledby="walk">
   <div class="section-head"><h2 id="walk">How it works</h2><p>Works with Zoom, Google Meet and Teams.</p></div>
   <ol role="list">
-    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4zM6.5 9h11m-11 4H14"/></svg></span><h3>Live transcript</h3><p>Catch a missed detail or get a suggested reply.</p></li>
-    <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7 9l3-1m4 1h3m-8 2.5v.3m6-.3v.3M8.5 15c1.7 2 5.3 2 7 0"/></svg></span><h3>Facial cues</h3><p>See changes in expression and track the call’s tone.</p></li>
-    <li><span aria-hidden="true"><svg><use href="#folder"/></svg></span><h3>File search</h3><p>Check claims against your notes, spreadsheets or code.</p></li>
+    <li>
+      <a class="shot shot-transcript" href="good-point-transcript.png" aria-label="Enlarge live transcript preview" aria-haspopup="dialog">
+        <img src="good-point-transcript.png" alt="The live transcript highlights a question about why June expenses doubled." width="812" height="1008" loading="lazy" decoding="async">
+      </a>
+      <h3>Live transcript</h3><p>Catch a missed detail or get a suggested reply.</p>
+    </li>
+    <li>
+      <a class="shot shot-cues" href="good-point-cues.png" aria-label="Enlarge facial cues preview" aria-haspopup="dialog">
+        <img src="good-point-cues.png" alt="The face overlay marks lowered brows and narrowed eyes during the question." width="812" height="726" loading="lazy" decoding="async">
+      </a>
+      <h3>Facial cues</h3><p>See changes in expression and track the call’s tone.</p>
+    </li>
+    <li>
+      <a class="shot shot-files" href="good-point-files.png" aria-label="Enlarge file search preview" aria-haspopup="dialog">
+        <img src="good-point-files.png" alt="Good Point shows the annual insurance charge in June expenses.csv." width="812" height="1008" loading="lazy" decoding="async">
+      </a>
+      <h3>File search</h3><p>Check claims against your notes, spreadsheets or code.</p>
+    </li>
   </ol>
 </section>
 <section id="privacy">
@@ -119,6 +134,13 @@
 </section>
 </main>
 <footer class="wrap"><a href="#top" class="wordmark"><img src="mark.svg" alt="">Good Point</a><button class="pill small" data-demo>Try the demo <svg><use href="#arrow"/></svg></button></footer>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="dialog-top">
+    <strong id="preview-title"></strong>
+    <button class="close" aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <img alt="">
+</dialog>
 <dialog id="demo" aria-labelledby="demo-title">
   <div class="dialog-top"><div class="from"><img src="mark.svg" alt=""> Good Point <span>Sample call</span></div>
   <button id="fold" aria-label="Collapse to bar" title="Collapse to bar"><span>Collapse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M18 5v14"/></svg></button>
