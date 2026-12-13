@@ -207,7 +207,7 @@ async function loadAvailability() {
     label.textContent = sales === "paused" ? "Sales paused" : sales === "desktop" ? "Desktop available" : "Available now";
     for (const link of offers) {
       const sku = link.dataset.sale;
-      if (sku === "desktop" ? sales !== "paused" : sku === "credits" && sales === "all") {
+      if (sku === "desktop" ? sales !== "paused" : ["credits2000","credits"].includes(sku) && sales === "all") {
         link.href = accounts + "/buy/" + sku;
         link.hidden = false;
       }
@@ -217,7 +217,7 @@ async function loadAvailability() {
       const note = document.createElement("p");
       note.textContent = "Hosted credits coming soon";
       note.className = "purchase";
-      document.querySelector('[data-sale="credits"]').parentElement.append(note);
+      document.querySelector(".credit-options").replaceChildren(note);
     }
   } catch {
     // Visitors can still use the interactive demo while the store is offline.
@@ -276,7 +276,7 @@ function offerMeasurement(accounts) {
       }
       const link = e.target.closest("a[data-sale]");
       if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented ||
-          link.href !== accounts + "/buy/" + link.dataset.sale || !["credits","desktop"].includes(link.dataset.sale)) return;
+          link.href !== accounts + "/buy/" + link.dataset.sale || !["credits2000","credits","desktop"].includes(link.dataset.sale)) return;
       const form = document.createElement("form");
       form.method = "POST";
       form.action = endpoint;

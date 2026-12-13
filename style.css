@@ -247,7 +247,10 @@ tfoot{font-weight:650}
 .pricing [hidden]{display:none!important}
 .plans article{display:flex;flex-direction:column;align-items:flex-start}
 .plans p:not(.price){flex:1}
-.plans a.purchase{margin-top:24px}
+.plans a.purchase,.credit-options{margin-top:24px}
+.credit-options{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
+.small-pack{color:var(--ink);font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.small-pack:hover{color:var(--plum)}
 .account-access{font-size:16px;margin:0 0 22px}
 .account-access a{text-underline-offset:4px;text-decoration:underline}
 
