@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffdf9">
+<title>The Recap Trap · A three-call challenge by Good Point</title>
+<meta name="description" content="A deadline, a discount and a pilot. Read three short calls and spot the promises that crept into the follow-up emails. Play free without signing up.">
+<link rel="canonical" href="https://trygoodpoint.com/recap.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trygoodpoint.com/recap.html">
+<meta property="og:title" content="The Recap Trap · Did you actually agree to that?">
+<meta property="og:description" content="Three calls. Three sneaky edits. How many can you catch from memory?">
+<meta property="og:image" content="https://trygoodpoint.com/recap-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Recap Trap. Can you catch all three? A challenge by Good Point.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--paper:#fffdf9;--ink:#211a32;--muted:#60586f;--plum:#784582;--line:#e9e3e7;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 91% 20%,#ffe5d88c,transparent 45%),radial-gradient(ellipse at 65% 90%,#e6dcff8c,transparent 50%),var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,p,ol,blockquote{margin:0}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;padding:0;border:none}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #7958b4;outline-offset:4px}
+h2:focus{outline:none}
+a{text-underline-offset:.22em}
+header,main,footer{width:min(1120px,90%);margin-inline:auto}
+header,footer,.brand,.bar,.meta,.action,.peek,.actions,.wave,.track,.avatar,.round{display:flex;align-items:center}
+header,footer,.bar,.actions{justify-content:space-between;gap:12px}
+header{height:88px;border-bottom:1px solid var(--line)}
+.brand{font-weight:650;letter-spacing:-.045em;font-size:23px;text-decoration:none;gap:10px}
+header>a:last-child,footer a{font-size:15px;font-weight:550}
+main{display:grid;grid-template-columns:4fr 6fr;gap:7%;align-items:center;padding:clamp(56px,9vh,125px) 0;min-height:calc(100svh - 174px)}
+h1{font:normal clamp(80px,8vw,112px)/.93 var(--serif);letter-spacing:-.069em;margin:18px 0 34px}
+h1 em{position:relative;display:inline-block}
+h1 svg{position:absolute;left:-6%;bottom:-.21em;width:121%;height:.26em;overflow:visible}
+.intro>p{font-size:clamp(18px,1.6vw,22px);color:var(--muted);line-height:1.45;letter-spacing:-.025em;max-width:34ch;text-wrap:pretty}
+.round,.meta,.tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}
+.round{gap:14px}
+.track{gap:5px}
+.track i{height:6px;width:30px;background:#e6dfe8;border-radius:8px}
+.track i.now{background:linear-gradient(100deg,#ff8e54,#e6578f,#8f58b0)}
+.track i.hit{background:#258270}
+.track i.miss{background:#b35e44}
+#score{margin-top:28px;font-size:15px;color:var(--plum);font-weight:600}
+.stack{position:relative;isolation:isolate}
+.stack:before,.stack:after{content:"";position:absolute;inset:0;border-radius:27px;background:#f7d4bc;transform:rotate(-3deg);z-index:-2}
+.stack:after{transform:rotate(2.4deg);background:linear-gradient(140deg,#ffc999,#f7c4dc,#d6c4fc);z-index:-1}
+article{padding:clamp(24px,3vw,40px);background:white;border-radius:24px;border:1px solid #ece2e1;box-shadow:0 18px 60px #41224313,0 2px 6px #41224308;overflow-wrap:anywhere}
+.bar{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.meta{gap:9px}
+.wave{gap:3px;height:24px}
+.wave i{width:3px;border-radius:6px;background:var(--plum);opacity:.8}
+.wave i:nth-child(-n+8){background:#db5284}
+.wave i:nth-child(-n+4){background:#ed864a}
+h2{font:normal clamp(30px,3.1vw,44px)/1.1 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+.sub{font-size:16px;line-height:1.45;color:var(--muted);margin-top:9px}
+.lines,.answers{list-style:none;padding:0;display:grid;gap:16px;margin:22px 0}
+.lines li{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.avatar{width:36px;height:36px;justify-content:center;border-radius:50%;font-weight:650;background:#ffebdb;color:#884023}
+.you{background:#eee8fc;color:#5f3781}
+.speaker{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:650;margin-bottom:2px}
+.stamp{font:12px ui-monospace,monospace;color:#746c80}
+.lines p,.option,blockquote{font-size:17px;line-height:1.45;letter-spacing:-.012em}
+.actions{margin-top:24px;flex-wrap:wrap}
+.action{gap:14px;padding:15px 24px;min-height:52px;border-radius:40px;background:var(--ink);color:white;justify-content:center;line-height:1.25;text-align:center;font-weight:600;text-decoration:none}
+.action:hover{background:#533464}
+.action svg{width:19px;height:16px;flex-shrink:0}
+.peek{gap:7px;min-height:44px;color:var(--plum);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.peek:hover,header a:hover,footer a:hover{color:#a63167}
+.answers{gap:10px;margin-bottom:12px}
+.option{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;width:100%;border:1px solid #dcd4e4;border-radius:15px}
+.option span{border-radius:50%;width:30px;height:30px;background:#f5eff9;color:var(--plum);font-size:14px;font-weight:650;display:grid;place-items:center;flex-shrink:0}
+@media(hover:hover){.option:hover{border-color:var(--plum);background:#fdf8ff}}
+#evidence{border-top:1px solid var(--line);margin-top:14px;padding-top:3px}
+#evidence .lines{margin-bottom:0}
+.fix{margin:20px 0 16px;background:#fff3eb;padding:17px 19px;border-radius:15px}
+.fix .tag{color:#994825}
+blockquote{margin:6px 0 0}
+.quote{padding:0 0 0 16px;border-left:3px solid #b88ad0;margin:7px 0 20px}
+.notes{margin-top:20px}
+#result h2{font-size:clamp(40px,4vw,62px)}
+#result .actions{margin:20px 0}
+.offer{border-top:1px solid var(--line);padding-top:22px}
+.offer h3{font:normal 29px/1.1 var(--serif);letter-spacing:-.035em;margin:0}
+.offer .actions{margin:16px 0 10px}
+.offer .action{background:#754082}
+.offer .action:hover{background:#542864}
+small,#status,footer{font-size:14px;color:var(--muted);line-height:1.45}
+textarea{width:100%;border:1px solid var(--line);font:inherit;padding:10px;border-radius:10px}
+#status:empty{display:none}
+#status{margin:0 0 15px}
+footer{padding:22px 0 26px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:900px){
+  main{gap:5%;grid-template-columns:36fr 64fr}
+  h1{font-size:8.5vw}
+  .track i{width:23px}
+}
+@media(max-width:760px){
+  main{display:block;padding:26px 0 36px;min-height:0}
+  header,main,footer{width:min(91%,560px)}
+  header{height:66px}
+  .brand{font-size:20px;gap:6px}
+  .brand img{width:33px;height:auto}
+  h1{font-size:clamp(38px,10.3vw,58px);margin:10px 0 14px;letter-spacing:-.062em}
+  .intro>p{max-width:unset;font-size:16px}
+  .intro{position:relative;margin-bottom:23px}
+  #score{position:absolute;top:0;right:0;margin:0;font-size:13px}
+  .round{font-size:11px;gap:9px;min-height:20px}
+  .track i{width:17px}
+  .stack:before{transform:rotate(-1.4deg)}
+  .stack:after{transform:rotate(1.4deg)}
+  article{padding:21px 18px;border-radius:21px}
+  .bar{margin-bottom:15px;padding-bottom:12px}
+  .lines{gap:13px;margin:17px 0}
+  .lines li{grid-template-columns:30px 1fr;gap:9px}
+  .avatar{height:30px;width:30px;font-size:14px}
+  .lines p,.option,blockquote{font-size:16px;line-height:1.4}
+  .speaker{font-size:13px}
+  .actions{margin-top:18px;gap:5px;justify-content:center}
+  .action{width:100%}
+  .option{padding:13px 11px;gap:10px}
+  footer{gap:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+  article>section:not([hidden]){animation:appear .23s ease-out}
+  @keyframes appear{from{opacity:.35;transform:translateY(5px)}}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="mark.svg" width="40" height="33" alt="">Good Point</a>
+  <a href="/#try-demo" data-go="header">Try the app demo ↗</a>
+</header>
+<main>
+  <div class="intro">
+    <div class="round"><span id="round">Round 1 of 3</span><span class="track" aria-hidden="true"><i class="now"></i><i></i><i></i></span></div>
+    <h1>The Recap <em>Trap<svg viewBox="0 0 260 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="s"><stop stop-color="#ff9d50"/><stop offset=".55" stop-color="#fb6284"/><stop offset="1" stop-color="#ab60c0"/></linearGradient></defs><path fill="url(#s)" d="M2 23Q119 -10 253 12Q263 15 251 17Q134 4 9 31Z"/></svg></em></h1>
+    <p id="instructions">Read the call. Then spot the one detail that changed in the follow-up email.</p>
+    <p id="score" aria-live="polite"></p>
+  </div>
+  <div class="stack">
+    <article>
+      <div class="bar"><span class="meta" id="mode">Call transcript</span><span class="wave" aria-hidden="true"></span></div>
+      <noscript>Turn on JavaScript to play, or <a href="/#pricing">explore Good Point</a>.</noscript>
+      <section id="read" hidden>
+        <h2 tabindex="-1"></h2>
+        <ol class="lines"></ol>
+        <div class="actions"><button class="action" id="open">Open the recap <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 9h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      </section>
+      <section id="pick" hidden>
+        <h2 tabindex="-1">Which line changed the deal?</h2>
+        <p class="sub" id="sender"></p>
+        <ol class="answers"></ol>
+        <button class="peek" id="check" aria-expanded="false" aria-controls="evidence">Check the transcript</button>
+        <div id="evidence" hidden><ol class="lines"></ol></div>
+      </section>
+      <section id="reveal" hidden>
+        <h2 tabindex="-1"></h2>
+        <div class="fix"><div class="tag">What slipped in</div><blockquote id="trap"></blockquote></div>
+        <div class="speaker" id="who"></div>
+        <blockquote class="quote" id="quote"></blockquote>
+        <p class="tag">A reply you could send</p>
+        <blockquote id="reply"></blockquote>
+        <div class="actions"><button class="action" id="next"></button></div>
+      </section>
+      <section id="result" hidden>
+        <h2 tabindex="-1"></h2>
+        <p class="sub" id="summary"></p>
+        <div class="actions"><button class="action" id="share">Challenge a teammate ↗</button><button class="peek" id="replay">Play again</button></div>
+        <textarea hidden readonly rows="4" aria-label="Copy your challenge" id="copy"></textarea>
+        <p role="status" id="status"></p>
+        <div class="offer">
+          <h3>Keep the exact words handy.</h3>
+          <p class="sub">Good Point gives you a live transcript on your desktop. Look back at what was said while you’re still on the call.</p>
+          <div class="actions"><a class="action" href="/#pricing" data-go="price">Get Good Point · $9.99</a><a class="peek" href="/#try-demo" data-go="demo">Try the demo ↗</a></div>
+          <small>One-time desktop license. Local transcription on Apple silicon Macs requires macOS 26. Windows 11 x64 preview is unsigned. AI answers cost extra through credits or your own API key.</small>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer><span>Three fictional calls. No signup or recording.</span><a href="/#privacy">How Good Point handles privacy</a></footer>
+<script>
+(() => {
+  "use strict";
+  const rounds = [
+    {
+      title: "The site rollout", name: "Maya",
+      lines: [
+        ["00:08", "Can our five regional leads see the new site on Friday?"],
+        ["00:13", "Yes, I’ll send them a preview link Friday morning."],
+        ["00:21", "Great. And when do we go live?"],
+        ["00:25", "We can set a date once Legal signs off. I’ll ask them today."]
+      ],
+      recap: ["Our five regional leads will get the preview link.", "The new site goes live Friday morning.", "You’ll follow up with Legal today."],
+      answer: 1, proof: 3,
+      reply: "Friday is for the preview. Let’s pick a launch date once Legal signs off."
+    },
+    {
+      title: "The renewal", name: "Dev",
+      lines: [
+        ["01:04", "Let’s renew all 40 seats. Is the 15% discount still available?"],
+        ["01:10", "Yes, if you pay for the year up front. Monthly billing stays at list price."],
+        ["01:17", "We’ll need monthly billing. Can we keep our current support plan?"],
+        ["01:23", "Of course. I’ll send the paperwork tomorrow."]
+      ],
+      recap: ["We’ll renew 40 seats at 15% off, billed monthly.", "Our support plan stays the same.", "You’ll send the renewal paperwork tomorrow."],
+      answer: 0, proof: 1,
+      reply: "Happy to bill monthly at list price. If you’d like the 15% discount, I can send an annual invoice instead."
+    },
+    {
+      title: "The pilot clock", name: "Alex",
+      lines: [
+        ["03:12", "Let’s get our ten designers set up on Monday."],
+        ["03:16", "I’ll run training then. The 30-day pilot starts when your first project is uploaded."],
+        ["03:24", "We’re uploading that on Thursday. Can I get the usage report every Friday?"],
+        ["03:30", "Yes, I’ll send it directly to you."]
+      ],
+      recap: ["You’ll train our ten designers on Monday.", "I’ll receive the usage report directly every Friday.", "Monday’s training counts as day one of our 30-day pilot."],
+      answer: 2, proof: 1,
+      reply: "Monday is training only. If you upload the first project Thursday, that’s day one of the pilot."
+    }
+  ];
+  const $ = selector => document.querySelector(selector);
+  const create = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    el.className = cls;
+    return el;
+  };
+  const url = "https://trygoodpoint.com/recap.html";
+  // Never import a visitor’s query string into a challenge or overwrite paid traffic from the homepage.
+  if (new URLSearchParams(location.search).get("from") !== "home") {
+    document.querySelectorAll("[data-go]").forEach(link => {
+      const target = new URL(link.getAttribute("href"), url);
+      target.search = new URLSearchParams({utm_source:"recap_trap",utm_medium:"referral",utm_campaign:"recap_v1",utm_content:link.dataset.go});
+      link.href = target.href;
+    });
+  }
+  for (const height of [5,12,21,15,8,14,24,18,8,12,17,10,6]) {
+    const bar = document.createElement("i");
+    bar.style.height = height + "px";
+    $(".wave").append(bar);
+  }
+  let index, phase, looked, results, run = 0;
+  const score = () => results.filter(r => r.correct).length;
+  const clean = () => results.filter(r => r.correct && !r.looked).length;
+  function show(screen, label, initial = false) {
+    phase = screen;
+    $("#mode").textContent = label;
+    document.querySelectorAll("article > section").forEach(section => section.hidden = section.id !== screen);
+    $("#round").textContent = screen === "result" ? "Final score" : "Round " + (index + 1) + " of 3";
+    document.querySelectorAll(".track i").forEach((dot, i) => {
+      dot.className = results[i] ? (results[i].correct ? "hit" : "miss") : i === index ? "now" : "";
+    });
+    $("#score").textContent = results.length && screen !== "result" ? score() + " of " + results.length + " caught" : "";
+    if (!initial) {
+      $("#" + screen + " h2").focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+  function read(initial = false) {
+    looked = false;
+    const call = rounds[index];
+    $("#read h2").textContent = call.title;
+    const transcript = $("#read .lines");
+    transcript.replaceChildren();
+    call.lines.forEach(([time, words], i) => {
+      const name = i % 2 ? "You" : call.name;
+      const line = document.createElement("li");
+      const avatar = create("span", name[0], i % 2 ? "avatar you" : "avatar");
+      avatar.setAttribute("aria-hidden","true");
+      const body = document.createElement("div");
+      const speaker = create("div", name, "speaker");
+      speaker.append(create("span", time, "stamp"));
+      body.append(speaker, create("p", words, ""));
+      line.append(avatar, body);
+      transcript.append(line);
+    });
+    $("#check").setAttribute("aria-expanded","false");
+    $("#check").textContent = "Check the transcript";
+    $("#evidence").hidden = true;
+    $("#evidence").replaceChildren(transcript.cloneNode(true));
+    show("read", "Call transcript", initial);
+  }
+  function start(initial = false) {
+    run++;
+    index = 0;
+    results = [];
+    $("#instructions").textContent = "Read the call. Then spot the one detail that changed in the follow-up email.";
+    $("#status").textContent = "";
+    $("#copy").hidden = true;
+    $("#copy").value = "";
+    read(initial);
+  }
+  $("#open").onclick = () => {
+    if (phase !== "read") return;
+    const call = rounds[index];
+    $("#sender").textContent = call.name + " sent this recap. Pick the line you’d correct.";
+    const choices = $(".answers");
+    choices.replaceChildren();
+    call.recap.forEach((words,i) => {
+      const item = document.createElement("li");
+      const button = create("button","","option");
+      button.append(create("span","ABC"[i],""), words);
+      button.onclick = () => {
+        if (phase !== "pick" || call !== rounds[index]) return;
+        const correct = i === call.answer;
+        results.push({correct,looked});
+        const [stamp,quote] = call.lines[call.proof];
+        $("#reveal h2").textContent = correct ? "You caught it." : "That line checked out.";
+        $("#trap").textContent = call.recap[call.answer];
+        $("#who").textContent = "What you said at " + stamp;
+        $("#quote").textContent = "“" + quote + "”";
+        $("#reply").textContent = "“" + call.reply + "”";
+        $("#next").textContent = results.length === rounds.length ? "See my score →" : "Next call →";
+        show("reveal", correct ? "Caught" : "Missed");
+      };
+      item.append(button);
+      choices.append(item);
+    });
+    show("pick", "Follow-up email");
+  };
+  $("#check").onclick = () => {
+    if (phase !== "pick") return;
+    looked = true;
+    const panel = $("#evidence");
+    panel.hidden = !panel.hidden;
+    $("#check").setAttribute("aria-expanded", String(!panel.hidden));
+    $("#check").textContent = panel.hidden ? "Check the transcript" : "Hide the transcript";
+    if (!panel.hidden) $("#check").scrollIntoView({block:"nearest"});
+  };
+  $("#next").onclick = () => {
+    if (phase !== "reveal") return;
+    if (++index < rounds.length) return read();
+    $("#instructions").textContent = "A few words can change a deadline, a price or a whole month of work.";
+    $("#result h2").textContent = score() + " out of 3 caught.";
+    const checks = results.filter(r => r.looked).length;
+    $("#summary").textContent = checks ? clean() + " caught from memory. " + (score() - clean()) + " caught after checking the transcript. You looked back in " + (checks === 1 ? "one round." : checks + " rounds.") : "You played all three rounds from memory.";
+    show("result", "Your scorecard");
+  };
+  $("#replay").onclick = () => start();
+  $("#share").onclick = async () => {
+    if (phase !== "result") return;
+    const attempt = run;
+    const message = "I caught " + score() + "/3 changes in The Recap Trap (" + clean() + " from memory). Can you catch all three?";
+    const status = $("#status");
+    status.textContent = "";
+    $("#copy").hidden = true;
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({title:"The Recap Trap", text:message, url});
+        return;
+      } catch (err) {
+        if (err.name === "AbortError" || attempt !== run) return;
+      }
+    }
+    if (attempt !== run) return;
+    try {
+      await navigator.clipboard.writeText(message + " " + url);
+      if (attempt === run) status.textContent = "Score and link copied. Paste them into a chat to challenge a teammate.";
+    } catch {
+      if (attempt !== run) return;
+      $("#copy").value = message + " " + url;
+      $("#copy").hidden = false;
+      $("#copy").select();
+      status.textContent = "Copy this challenge and paste it into a chat.";
+    }
+  };
+  start(true);
+})();
+</script>
+</body>
+</html>
