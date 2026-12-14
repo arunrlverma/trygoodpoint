@@ -205,12 +205,27 @@ async function loadAvailability() {
   const recovery = document.querySelector("[data-account]");
   const label = document.querySelector(".pricing-title span");
   if (!offers.length || !recovery || !label) return;
+  // A browser may block a cross-site availability request yet allow navigation.
+  // The store checks the release and sale state again before creating a session.
+  function offerStoreCheck() {
+    const license = document.querySelector('[data-sale="desktop"]');
+    if (!license) return;
+    label.textContent = "Check availability";
+    license.href = accounts + "/buy/desktop";
+    license.textContent = "Check license availability";
+    license.hidden = false;
+  }
+  let result;
   try {
-    const result = await fetch(accounts + "/healthz", {
+    result = await fetch(accounts + "/healthz", {
       credentials: "omit", redirect: "error", cache: "no-store", referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(9000)
     });
-    if (!result.ok) return;
+  } catch {
+    return offerStoreCheck();
+  }
+  if (!result.ok) return;
+  try {
     const {ok, sales, measurement, siteCounts} = await result.json();
     if (ok !== true || !["all", "desktop", "paused"].includes(sales)) return;
     recovery.href = accounts + "/account";
@@ -247,7 +262,9 @@ function offerMeasurement(accounts) {
   prompt.setAttribute("aria-label","Optional ad measurement");
   prompt.className="measurement";
   prompt.innerHTML='<b>Allow ad measurement?</b><p>Allow Good Point and Meta to measure visits, demos, checkout and purchases using the Meta Pixel, browser and click IDs, campaign tags, purchase amount and a hashed checkout email for matching. Meta may set cookies. Our checkout cookie lasts one hour. You can decline and still buy.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
-  document.body.append(prompt);
+  // Keep this choice in the page flow. A fixed panel covered the buy button
+  // when visitors used the pricing link on short screens.
+  document.querySelector(".hero .compat").after(prompt);
   const [no,yes]=prompt.querySelectorAll("button");
   no.onclick=()=>prompt.remove();
   yes.onclick=()=>{
