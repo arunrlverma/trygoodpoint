@@ -235,11 +235,14 @@ footer{padding:22px 0 26px;border-top:1px solid var(--line);flex-wrap:wrap}
     return el;
   };
   const url = "https://trygoodpoint.com/recap.html";
-  // Never import a visitor’s query string into a challenge or overwrite paid traffic from the homepage.
-  if (new URLSearchParams(location.search).get("from") !== "home") {
+  // Carry only known placements into the demo and store. Shared challenges always use the clean URL.
+  const entry = new URLSearchParams(location.search).get("from");
+  if (entry !== "home") {
+    const placements = new Set(["r_founders", "r_whatimbuilding", "r_startupsavant"]);
     document.querySelectorAll("[data-go]").forEach(link => {
       const target = new URL(link.getAttribute("href"), url);
       target.search = new URLSearchParams({utm_source:"recap_trap",utm_medium:"referral",utm_campaign:"recap_v1",utm_content:link.dataset.go});
+      if (placements.has(entry)) target.searchParams.set("utm_id", entry);
       link.href = target.href;
     });
   }
