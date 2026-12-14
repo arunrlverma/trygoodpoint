@@ -42,6 +42,8 @@ nav a:hover,.privacy-link:hover,.text-link:hover{color:var(--plum)}
 .pill:hover{background:#49315c;transform:translateY(-2px)}
 .pill svg{transition:transform .25s}
 .pill:hover svg{transform:translateX(3px)}
+.license-intro{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;margin:18px auto 0;color:var(--muted);font-size:14px}
+@media(max-width:620px){.license-intro{flex-direction:column;font-size:13px;margin-top:14px;gap:7px}}
 .hero{text-align:center;padding:clamp(15px,3.1vh,45px) 0 clamp(32px,4vw,62px)}
 h1{font-size:clamp(36px,min(6.15vw,9.4vh),88px);line-height:1.01;letter-spacing:-.062em}
 h1 br{display:none}
@@ -313,6 +315,10 @@ tfoot{font-weight:650}
     <h1 id="headline">Your AI assistant<br> for <em>video calls.<svg viewBox="0 0 352 21" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#swash)" stroke="none" d="M1 17Q156 -14 348 12Q354 14 348 16Q160 1 5 21Z"/><defs><linearGradient id="swash"><stop stop-color="#ffa05e"/><stop offset=".47" stop-color="#f87487"/><stop offset="1" stop-color="#bd64cf"/></linearGradient></defs></svg></em></h1>
 
     <p>Live transcripts, facial cues and answers from your files.</p>
+    <div class="license-intro">
+      <a class="pill small" href="#pricing">Lifetime license · $9.99 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <span>No subscription. AI usage costs extra.</span>
+    </div>
   </div>
   <figure class="showcase">
     <div class="player" id="player">
@@ -375,6 +381,12 @@ tfoot{font-weight:650}
   </div>
   <div class="plans">
     <article>
+      <h3>Lifetime license</h3>
+      <p class="price"><strong>$9.99</strong> once</p>
+      <p>Includes the desktop app and source code. Transcripts and facial cues run locally. For AI answers, bring your own API key and pay your provider.</p>
+      <a class="pill small purchase" data-sale="desktop" hidden>Buy once · $9.99</a>
+    </article>
+    <article>
       <h3>Hosted AI</h3>
       <p class="price"><strong>$20</strong> for 2,000 credits</p>
       <p>No API key needed. Top up as you go.</p>
@@ -382,12 +394,6 @@ tfoot{font-weight:650}
         <a class="pill small" data-sale="credits2000" hidden>Buy 2,000 credits</a>
         <a class="small-pack" data-sale="credits" hidden>500 credits for $5</a>
       </div>
-    </article>
-    <article>
-      <h3>Lifetime license</h3>
-      <p class="price"><strong>$9.99</strong> once</p>
-      <p>Full source code. Use your own API key and pay your provider.</p>
-      <a class="pill small purchase" data-sale="desktop" hidden>Get lifetime access</a>
     </article>
   </div>
   <p class="account-access">Windows 11 x64 preview is unsigned. Windows may block installation.</p>
