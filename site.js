@@ -237,68 +237,92 @@ async function loadAvailability() {
 }
 const gpCountsReady = loadAvailability();
 
-// Ads use first-party, affirmative opt-in only. No third-party scripts or page scraping.
+// Measurement is independent of checkout. An unavailable tracker must never block a sale.
 function offerMeasurement(accounts) {
-  const params = new URLSearchParams(location.search);
-  const click = params.get("fbclid");
-  const optedOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
-  if (location.origin !== "https://trygoodpoint.com" || params.get("utm_source") !== "meta" ||
-      params.get("utm_medium") !== "paid_social" ||
-      !["ask_dan","on_mute","ship_friday","slide_86","no_setup_fee","never_said_friday","last_slide"].includes(params.get("utm_content")) ||
-      params.get("utm_campaign") !== "gp_calls_01" || !/^[A-Za-z0-9_-]{12,512}$/.test(click || "") || optedOut()) return;
-  const endpoint = accounts + "/ad-event";
-  const prompt = document.createElement("aside");
+  const params=new URLSearchParams(location.search);
+  const optedOut=()=>navigator.globalPrivacyControl===true || navigator.doNotTrack==="1" || window.doNotTrack==="1";
+  if(location.origin!=="https://trygoodpoint.com" || optedOut())return;
+  const endpoint=accounts+"/ad-event";
+  const prompt=document.createElement("aside");
   prompt.setAttribute("aria-label","Optional ad measurement");
-  prompt.className = "measurement";
-  prompt.innerHTML = '<b>Allow ad measurement?</b><p>We can share this visit, demo activity, checkout and purchase amount with Meta using your ad click ID and browser type. An optional checkout cookie lasts one hour. We never send call content or files to Meta.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
+  prompt.className="measurement";
+  prompt.innerHTML='<b>Allow ad measurement?</b><p>Allow Good Point and Meta to measure visits, demos, checkout and purchases using the Meta Pixel, browser and click IDs, campaign tags, purchase amount and a hashed checkout email for matching. Meta may set cookies. Our checkout cookie lasts one hour. You can decline and still buy.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
   document.body.append(prompt);
-  const [no,yes] = prompt.querySelectorAll("button");
-  no.onclick = () => prompt.remove();
-  yes.onclick = () => {
+  const [no,yes]=prompt.querySelectorAll("button");
+  no.onclick=()=>prompt.remove();
+  yes.onclick=()=>{
     prompt.remove();
-    let active = true;
-    const sent = new Set(), seen = new Set();
-    const stop = document.createElement("button");
-    stop.textContent = "Stop ad measurement";
-    stop.className = "stop-measurement";
-    document.querySelector("footer").after(stop);
-    const send = kind => fetch(endpoint,{method:"POST",body:new URLSearchParams({kind,click,consent:"allow-v1"}),
-      credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
-    let chain = Promise.resolve();
-    function once(kind) {
-      if (!active || optedOut() || sent.has(kind)) return;
-      sent.add(kind);
-      chain = chain.then(()=> active && !optedOut() ? send(kind) : undefined);
+    if(optedOut())return;
+    let active=true;
+    function cookie(name){
+      try{return document.cookie.split(/;\s*/).find(v=>v.startsWith(name+"="))?.slice(name.length+1)||"";}catch{return "";}
     }
-    stop.onclick = () => {
-      active = false;
-      chain.then(()=>send("withdraw"));
-      stop.textContent = "Ad measurement stopped for this visit";
-      stop.disabled = true;
+    const old=cookie("_fbc").match(/^fb\.\d\.\d{13}\.([A-Za-z0-9_-]{12,512})$/);
+    const raw=params.get("fbclid");
+    const click=/^[A-Za-z0-9_-]{12,512}$/.test(raw||"")?raw:old?.[1]||"";
+    const fbc=click && old?.[1]===click?old[0]:click?"fb.1."+Date.now()+"."+click:"";
+    const prior=cookie("_fbp");
+    const fbp=/^fb\.1\.\d{13}\.\d{1,20}$/.test(prior)?prior:"fb.1."+Date.now()+"."+crypto.getRandomValues(new Uint32Array(1))[0];
+    const fields={click,fbc,fbp,consent:"allow-v2"};
+    for(const k of ["utm_source","utm_medium","utm_campaign","utm_content","utm_id","utm_term"])
+      if(/^[a-zA-Z0-9_. +~-]{1,128}$/.test(params.get(k)||""))fields[k]=params.get(k);
+    if(fields.utm_content==="gp_test")fields.test_code=new URLSearchParams(location.hash.slice(1)).get("test_event_code")||"";
+    const stop=document.createElement("button");
+    stop.textContent="Stop ad measurement";
+    stop.className="stop-measurement";
+    document.querySelector("footer").after(stop);
+    const send=kind=>fetch(endpoint,{method:"POST",body:new URLSearchParams({...fields,kind}),credentials:"omit",
+      redirect:"error",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>null);
+    const sent=new Set(),seen=new Set();
+    function once(kind){
+      if(!active || optedOut() || sent.has(kind))return;
+      sent.add(kind);
+      chain=chain.then(()=>active && !optedOut()?send(kind):null);
+    }
+    const q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments);};
+    q.queue=[];q.push=q;q.version="2.0";q.loaded=true;
+    const sdk=document.createElement("script");
+    sdk.src="https://connect.facebook.net/en_US/fbevents.js";sdk.async=true;
+    // Set only after opt-in. Keep the browser and server identifiers aligned.
+    try{
+      document.cookie="_fbp="+fbp+"; Max-Age=3600; Path=/; Secure; SameSite=Lax";
+      if(fbc)document.cookie="_fbc="+fbc+"; Max-Age=3600; Path=/; Secure; SameSite=Lax";
+    }catch{}
+    q("init","1680027827192456");
+    document.head.append(sdk);
+    let chain=send("PageView").then(async r=>{
+      const ids=r?.ok?await r.json():null;
+      if(active && !optedOut())for(const name of ["PageView","ViewContent"])
+        if(/^[a-f0-9]{64}$/.test(ids?.[name]))q("track",name,{},{eventID:ids[name]});
+    }).catch(()=>{});
+    stop.onclick=()=>{
+      active=false;
+      q("consent","revoke");
+      for(const key of ["_fbc","_fbp"])for(const domain of ["","; Domain=trygoodpoint.com"])
+        try{document.cookie=key+"=; Max-Age=0; Path=/; Secure"+domain;}catch{}
+      void send("withdraw");
+      stop.textContent="Ad measurement stopped for this visit";stop.disabled=true;
     };
-    once("ViewContent");
-    document.addEventListener("click", e => {
-      if (!e.isTrusted || !active || optedOut()) return;
-      const button = e.target.closest("button");
-      if (button?.hasAttribute("data-demo") && demo.open) once("DemoStarted");
-      if (demo.open && sent.has("DemoStarted") && button?.dataset.step) {
+    document.addEventListener("click",e=>{
+      if(!e.isTrusted || !active || optedOut())return;
+      const button=e.target.closest("button");
+      if(button?.hasAttribute("data-demo") && demo.open)once("DemoStarted");
+      if(demo.open && sent.has("DemoStarted") && button?.dataset.step){
         seen.add(button.dataset.step);
-        if (button.dataset.step === "face") once("DemoCueTried");
-        if (seen.has("files") && seen.has("reply")) once("DemoCompleted");
+        if(button.dataset.step==="face")once("DemoCueTried");
+        if(seen.has("files") && seen.has("reply"))once("DemoCompleted");
       }
-      const link = e.target.closest("a[data-sale]");
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented ||
-          link.href !== accounts + "/buy/" + link.dataset.sale || !["credits2000","credits","desktop"].includes(link.dataset.sale)) return;
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = endpoint;
-      for (const [name,value] of Object.entries({kind:"handoff",click,consent:"allow-v1",sku:link.dataset.sale})) {
-        const input = document.createElement("input");
-        input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+      const link=e.target.closest("a");
+      if(!link || e.defaultPrevented || e.altKey)return;
+      const sku=link.href===accounts+"/account"?"account":link.dataset.sale;
+      if(sku!=="account" && (!["credits2000","credits","desktop"].includes(sku) || link.href!==accounts+"/buy/"+sku))return;
+      const form=document.createElement("form");
+      form.method="POST";form.action=endpoint;
+      if(e.metaKey||e.ctrlKey||e.shiftKey||link.target==="_blank"){form.target="_blank";form.rel="noopener";}
+      for(const [name,value] of Object.entries({...fields,kind:"handoff",sku})){
+        const input=document.createElement("input");input.type="hidden";input.name=name;input.value=value;form.append(input);
       }
-      document.body.append(form);
-      form.submit();
-      e.preventDefault();
+      document.body.append(form);form.submit();e.preventDefault();
     });
   };
 }
