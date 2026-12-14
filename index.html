@@ -750,9 +750,12 @@ function offerMeasurement(accounts) {
   prompt.setAttribute("aria-label","Optional ad measurement");
   prompt.className="measurement";
   prompt.innerHTML='<b>Allow ad measurement?</b><p>Allow Good Point and Meta to measure visits, demos, checkout and purchases using the Meta Pixel, browser and click IDs, campaign tags, purchase amount and a hashed checkout email for matching. Meta may set cookies. Our checkout cookie lasts one hour. You can decline and still buy.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
-  // Keep this choice in the page flow. A fixed panel covered the buy button
-  // when visitors used the pricing link on short screens.
-  document.querySelector(".hero .compat").after(prompt);
+  // Don't insert a late prompt above a visitor who already jumped to pricing.
+  // Keep the choice inline, clear of both the video and the purchase controls.
+  const introEnd=document.querySelector(".hero .compat");
+  const pastIntro=location.hash==="#pricing" || introEnd.getBoundingClientRect().bottom<0;
+  const anchor=pastIntro?document.querySelector("#pricing .pricing-help"):introEnd;
+  anchor.after(prompt);
   const [no,yes]=prompt.querySelectorAll("button");
   no.onclick=()=>prompt.remove();
   yes.onclick=()=>{
