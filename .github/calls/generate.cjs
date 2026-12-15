@@ -5,7 +5,7 @@ const site=path.resolve(process.env.SITE||path.join(__dirname,'../..')),base='ht
 process.chdir(__dirname)
 const r=f=>fs.readFileSync(f,'utf8'),pic=f=>'data:image/'+(f.endsWith('.svg')?'svg+xml':'webp')+';base64,'+fs.readFileSync(f).toString('base64')
 function out(file,html){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html)}
-const mark=pic('../../mark.svg'),css=r('page.css');
+const mark=pic('../../mark.svg'),css=r('page.css')+r('../choice.css');
 const style=['#ffebcf #ffc1b4 #833020','#d7f1ff #bdbaff #263e99','#ebe3ff #ffc9ec #743675','#e1fbe9 #9ddedc #046257','#ffd8e3 #f6bc96 #8e2658']
 const tone=i=>{const [l,w,b]=style[i%5].split(' ');return '--light:'+l+';--wash:'+w+';--brand:'+b}
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -13,21 +13,18 @@ const logo='<a class="logo" href="/" aria-label="Good Point home"><img width="38
 const checks='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="m6.2 10 2.5 2.5 5-5.3"/></svg>'
 const file='<svg aria-hidden="true" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1h9l5 5v15H3zM12 1v6h5M6 11h8M6 15h7"/></svg>'
 const og=route=>{const a=ads.find(ad=>ad.route===route)||ads[0];return '/try/calls/p'+camera(a)+'.jpg'}
-const head=(title,description,route)=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin"><title>'+clean(title)+' | Good Point</title><meta name="description" content="'+clean(description)+'"><link rel="canonical" href="'+base+route+'"><link rel="icon" href="'+mark+'"><meta property="og:type" content="website"><meta property="og:url" content="'+base+route+'"><meta property="og:title" content="'+clean(title)+' | Good Point"><meta property="og:description" content="'+clean(description)+'"><meta property="og:image" content="'+base+og(route)+'"><style>'+css+'</style></head>';
+const head=(title,description,route)=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin"><title>'+clean(title)+' | Good Point</title><meta name="description" content="'+clean(description)+'"><link rel="canonical" href="'+base+route+'"><link rel="icon" href="'+mark+'"><meta property="og:type" content="website"><meta property="og:url" content="'+base+route+'"><meta property="og:title" content="'+clean(title)+' | Good Point"><meta property="og:description" content="'+clean(description)+'"><meta property="og:image" content="'+base+og(route)+'">'+(route==='/try/'?'':r('../status.html'))+'<style>'+css+'</style></head>';
 const footer='<footer><span>Good Point by Nextbase LLC</span><a href="/#data">Privacy and data</a><a href="/tour.html">App tour</a><a href="'+store+'/account">Sign in</a></footer>';
 // Adapt the same consent text, cookie policy, event IDs and checkout POST as the deployed homepage.
-let measurement=r('../../site.js').split('function offerMeasurement(accounts) {')[1]
+let measurement=r('../../site.js').split('function offerMeasurement(accounts, availability) {')[1]
 assert(measurement&&measurement.includes('const [no,yes]')&&measurement.includes('consent:"allow-v2"'))
-measurement='function offerMeasurement(accounts) {'+measurement
+measurement='function offerMeasurement(accounts, availability) {'+measurement
 measurement=measurement.replace('const params=new URLSearchParams(location.search);','const params=new URLSearchParams(safeParams); if(/^[A-Za-z0-9_-]{12,512}$/.test(original.get("fbclid")||""))params.set("fbclid",original.get("fbclid"));')
-.replace(/  \/\/ Don't insert a late prompt[\s\S]+?  anchor.after\(prompt\);/,'  $("consent").append(prompt);')
+.replace(/    \/\/ Don't insert a late prompt[\s\S]+?    anchor.after\(prompt\);/,'    $("consent").append(prompt);')
 .replace('const sent=new Set(),seen=new Set();','const sent=new Set();')
 .replace(/      if\(button\?\.hasAttribute\("data-demo"\)[\s\S]+?(?=      const link=e.target.closest)/,
 '      if(button?.id==="hint"||button?.hasAttribute("data-answer"))once("DemoStarted");\n      if(button?.hasAttribute("data-answer")&&!result.hidden)once("DemoCompleted");\n')
-.replace('    stop.onclick=()=>{','    stop.onclick=()=>{')
 .replace('    document.querySelector("footer").after(stop);', '    $("consent").append(stop);')
-.replace('no.onclick=()=>prompt.remove();','no.onclick=()=>prompt.remove();')
-.replace('q("init","1680027827192456");','q("set","autoConfig",false,"1680027827192456");\n    q("init","1680027827192456");')
 assert(!measurement.includes('demo.open')&&!measurement.includes('introEnd')&&measurement.includes('once("DemoCompleted")'))
 const map=Object.fromEntries(ads.map(a=>[a.code,a.slug]))
 const js=r('interaction.js').replace('// BUILD_MEASUREMENT',measurement).replace('  const original=', '  const CAMPAIGN='+JSON.stringify(map)+';\n  const original=')
@@ -88,7 +85,8 @@ for(const a of ads){
  }
  out(site+a.route,head(title(a)+' · '+label,pitch+' Try a scripted call with Good Point.',a.route)+`
 <body style="${tone(i)}"><div class="shell">
-<header>${logo}<nav><a href="/try/">${gridIcon}All demos</a><a class="pill" href="#pricing">Get Good Point ${arrow}</a></nav></header>
+<header>${logo}<nav><a href="/try/">${gridIcon}All demos</a><a class="pill" href="#pricing">Get Good Point · $9.99</a></nav></header>
+<div id="gp-ad-choice"></div>
 <main data-route="${a.route}" data-code="${code}">
 <section class="stage" id="scene" aria-label="Interactive call">
 <div class="intro"><div class="tag"><span class="led"></span>${label}<span class="slash">/</span>Demo ${j+1} of 3</div>
@@ -118,7 +116,7 @@ ${option('second','B',second,res2,afterB)}</div>
 <div class="recap"><div class="who">You said</div><p>“<span id="myline"></span>”</p></div>
 <h2 id="end"></h2><p id="why">${clean(takeaway[i])}</p>
 <button class="main" id="compare" hidden><img src="${mark}" alt="">See Good Point’s reply ${arrow}</button>
-<a class="main" id="get" href="#pricing"><img src="${mark}" alt="">Get Good Point ${arrow}</a>
+<a class="main" id="get" href="#pricing"><img src="${mark}" alt="">Get Good Point · $9.99 ${arrow}</a>
 <button id="again" class="again">↶ Try a different reply</button></div>
 <noscript><p>Enable JavaScript to choose a reply. Good Point suggests “${clean(reply)}”</p></noscript></div></section>
 <div class="linkbar"><a class="next" href="${next.route}"><img src="${tiny(next)}" alt=""><span><small>Next in ${label.toLowerCase()}</small>${clean(title(next))}</span>${arrow}</a>
@@ -136,7 +134,11 @@ ${option('second','B',second,res2,afterB)}</div>
 <a class="pill" data-sale="credits" href="${store}/buy/credits">Get 500 credits · $5</a></div></div>
 <p class="small">Apple silicon Mac. On-device transcription on Mac requires macOS 26. The Windows 11 x64 preview is unsigned and may be blocked. The phone demo does not install a mobile app.</p>
 </section>
-</main>${footer}</div><script>${js}</script></body></html>`)
+</main>
+<aside id="gp-site-notice" aria-label="Website analytics" hidden><details>
+<summary>Website analytics</summary><p>Good Point counts page views, referral categories, demos, pricing views and buy clicks. We keep daily totals for up to 90 days without analytics cookies or visitor IDs. Sharing with Meta is optional.</p>
+<button id="gp-stats-choice" hidden>Turn off site counts</button></details></aside>
+${footer}</div><script>${js}</script><script>${r('../../counts.js')}</script></body></html>`)
 
 }
 const groups=ads.filter(a=>a.j===0)

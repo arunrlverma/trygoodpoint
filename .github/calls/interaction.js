@@ -87,19 +87,19 @@
   }
   if(original.get('utm_content')==='gp_test')safeParams.set('utm_content','gp_test');
   const optedOut=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
+  const earlyChoice=location.hash!=="#pricing"&&(valid||safeParams.has("utm_content")||original.has("fbclid"));
+  if(earlyChoice&&!optedOut())offerMeasurement(store,gpStatus);
   async function verify(){
     try{
-      const res=await fetch(store+'/healthz',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(7500)});
-      if(!res.ok)return;
-      const status=await res.json();
-      if(status.ok!==true||!['all','desktop','paused'].includes(status.sales))return;
+      const status=await gpStatus;
+      if(status?.ok!==true||!['all','desktop','paused'].includes(status.sales))return;
       if(status.sales==='paused'){
         $('availability').textContent='Sales are paused. You can still try the demo.';
         for(const a of offers)a.hidden=true;
         return;
       }
       if(status.sales==='desktop')$('hosted').hidden=true;
-      if(status.measurement===true&&!optedOut())offerMeasurement(store);
+      if(!earlyChoice&&status.measurement===true&&!optedOut())offerMeasurement(store);
     }catch{}
   }
   verify();
