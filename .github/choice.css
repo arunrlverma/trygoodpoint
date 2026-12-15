@@ -1,0 +1,17 @@
+/* An inline choice for ad landings. Never cover the demo or the checkout. */
+#gp-ad-choice:empty{display:none}
+#gp-ad-choice .measurement.arrival{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;max-width:820px;margin:0 auto 8px;padding:6px 12px;border:1px solid #ddd6df;border-radius:18px;background:#fffdf9;color:#40384a;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#gp-ad-choice details{margin:0;padding:0;border:0;text-align:left}
+#gp-ad-choice details[open]{width:100%;padding:5px 0}
+#gp-ad-choice summary{cursor:pointer;list-style:none;display:block;padding:6px 0;margin:0;font:inherit;letter-spacing:normal}
+#gp-ad-choice summary:after,#gp-ad-choice summary::-webkit-details-marker{display:none}
+#gp-ad-choice summary span{color:#734473;text-decoration:underline;text-underline-offset:3px;margin-left:3px}
+#gp-ad-choice p{margin:3px 0 5px;color:#51485a;font:inherit}
+#gp-ad-choice .arrival div{display:flex;margin:0;gap:8px;padding:0;justify-content:center}
+#gp-ad-choice .arrival button.pill{min-height:40px;min-width:94px;margin:0;padding:8px 14px;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;border:1px solid #b6aaba;color:#30233a;background:white}
+#gp-ad-choice .arrival button.pill:hover{background:#f4ebf7;transform:none}
+@media(max-width:620px){
+ #gp-ad-choice .measurement.arrival{padding:5px 9px 9px;gap:2px;font-size:13px}
+ #gp-ad-choice .arrival div{width:100%}
+ #gp-ad-choice .arrival button.pill{flex:1;min-height:44px}
+}
