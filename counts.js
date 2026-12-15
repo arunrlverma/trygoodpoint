@@ -1,11 +1,20 @@
 (function collectGP(config) {
   "use strict";
   if(location.origin!==config.site || navigator.webdriver) return;
-  const page={"/":"home","/index.html":"home","/tour.html":"tour"}[location.pathname];
+  const main=document.querySelector("main[data-code]");
+  const scene=main?.dataset.code;
+  const call=!!scene&&main.dataset.route===location.pathname&&/^([a-z_]{2,30})$/.test(scene)&&
+    location.pathname==="/try/"+scene.slice(0,scene.lastIndexOf("_")).replaceAll("_","-")+"/"+scene.split("_").pop()+".html";
+  // The v1 store groups landing pages under "home". v2 separates practice calls.
+  const page=call?"home":{"/":"home","/index.html":"home","/tour.html":"tour"}[location.pathname];
   if(!page)return;
   // Reuse the storefront's readiness check on the home page. On the tour,
   // check the same first-party status without credentials or page parameters.
-  const ready = typeof gpCountsReady !== "undefined" ? gpCountsReady :
+  let byScene=false;
+  const ready = typeof gpStatus!=="undefined" ? gpStatus.then(x=>{
+    byScene=x?.callCounts===true;
+    return x?.ok===true && x.siteCounts===true;
+  }) : typeof gpCountsReady !== "undefined" ? gpCountsReady :
     fetch(config.store+"/healthz", {credentials:"omit",referrerPolicy:"no-referrer",
       cache:"no-store",redirect:"error",signal:AbortSignal.timeout(9000)})
       .then(r=>r.ok ? r.json() : null).then(x=>x?.ok===true&&x.siteCounts===true)
@@ -37,9 +46,15 @@
   const params=new URLSearchParams(location.search);
   let source="direct",ad="-";
   const key=params.get("utm_content");
-  if(params.get("utm_source")==="meta"&&params.get("utm_medium")==="paid_social"&&
+  if(key==="gp_test"||params.get("gp_preview")==="1")return;
+  const paidCall=call && params.get("utm_source")==="meta" && params.get("utm_medium")==="paid_social" &&
+    params.get("utm_campaign")==="gp_use_cases_01" && key===scene && params.get("utm_term")===location.pathname.split("/")[2];
+  if(!call&&params.get("utm_source")==="meta"&&params.get("utm_medium")==="paid_social"&&
       params.get("utm_campaign")==="gp_calls_01"&&Object.hasOwn(config.ads,key)){
     source="meta"; ad=key;
+  }else if(paidCall){
+    // Never credit a new campaign to an unrelated legacy creative.
+    source="other";
   }else if(document.referrer){
     source="other";
     try{
@@ -59,9 +74,12 @@
     seen.add(kind);
     ready.then(enabled=>{
       if(enabled!==true||stopped||blocked())return;
+      const fields=call&&byScene
+        ? {page:"calls",source:paidCall?"meta":source,ad:paidCall?scene:"-",kind}
+        : {page,source,ad,kind};
       return fetch(config.store+"/site-count",{
         method:"POST",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",
-        keepalive:true,redirect:"error",body:new URLSearchParams({page,source,ad,kind})
+        keepalive:true,redirect:"error",body:new URLSearchParams(fields)
       });
     }).catch(()=>{});
   }
@@ -97,6 +115,13 @@
       once("buy_"+link.dataset.sale);
     }
     if(!b)return;
+    if(call){
+      if(b.id==="hint"||b.id==="compare"||b.hasAttribute("data-answer"))once("demo");
+      if(b.id==="hint"||b.id==="compare")once("claim");
+      if(b.id==="third")once("reply");
+      if(b.hasAttribute("data-answer"))once("complete");
+      return;
+    }
     const step=b.dataset.step,start=b.hasAttribute("data-demo");
     if(!start&&!Object.hasOwn(config.steps,step))return;
     setTimeout(()=>{

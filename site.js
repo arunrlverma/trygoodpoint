@@ -1,3 +1,30 @@
+// Keep the live ads on this page, with one clear next step into the related call.
+function matchAd() {
+  const params=new URLSearchParams(location.search);
+  if(params.get("utm_source")!=="meta"||params.get("utm_medium")!=="paid_social"||params.get("utm_campaign")!=="gp_calls_01")return;
+  const campaign={
+    ask_dan:["consulting/invoice","Explain the June invoice","Use your expense report to answer a client’s question on the call."],
+    on_mute:["sales/cheaper","Try a sales call","Get a suggested reply when a prospect asks for a lower price."],
+    ship_friday:["english/pushback","Try the Friday deadline","The team wants everything by Friday. Find a way to push back."],
+    slide_86:["executive/approved","Practice a check-in","Notice a reaction? Ask a follow-up before assuming everyone agrees."],
+    no_setup_fee:["negotiation/setup","Find the $2,500 fee","The vendor says setup is free. Check page two before you sign."],
+    never_said_friday:["agency/friday","Check what was promised","Was Friday the deadline for a draft or the finished work? Check the transcript."],
+    last_slide:["founders/margin","Try a pitch deck question","Find the number in your slides while the investor is still on the call."]
+  };
+  const key=params.get("utm_content");
+  if(!Object.hasOwn(campaign,key))return;
+  const [scene,action,copy]=campaign[key];
+  const link=document.querySelector("#practice");
+  link.href="/try/"+scene+".html";
+  link.firstChild.nodeValue=action+" ";
+  document.querySelector(".hero .copy p").textContent=copy;
+  const top=document.querySelector("header [data-demo]");
+  const all=document.createElement("a");
+  all.className=top.className; all.href="/try/"; all.textContent="All 30 demos";
+  top.replaceWith(all);
+}
+matchAd();
+
 const $ = selector => document.querySelector(selector);
 const demo = $("#demo");
 const preview = $("#preview");
@@ -217,7 +244,7 @@ async function loadAvailability() {
   }
   let result;
   try {
-    result = await fetch(accounts + "/healthz", {
+    result = typeof gpStatus!=="undefined" ? {ok:true,json:()=>gpStatus} : await fetch(accounts + "/healthz", {
       credentials: "omit", redirect: "error", cache: "no-store", referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(9000)
     });
@@ -226,7 +253,9 @@ async function loadAvailability() {
   }
   if (!result.ok) return;
   try {
-    const {ok, sales, measurement, siteCounts} = await result.json();
+    const status=await result.json();
+    if(!status)return offerStoreCheck();
+    const {ok, sales, measurement, siteCounts} = status;
     if (ok !== true || !["all", "desktop", "paused"].includes(sales)) return;
     recovery.href = accounts + "/account";
     recovery.parentElement.hidden = false;
@@ -238,7 +267,7 @@ async function loadAvailability() {
         link.hidden = false;
       }
     }
-    if (measurement === true && sales !== "paused") offerMeasurement(accounts);
+    if (measurement === true && sales !== "paused" && !earlyChoice) offerMeasurement(accounts);
     if (sales === "desktop") {
       const note = document.createElement("p");
       note.textContent = "Hosted credits coming soon";
@@ -250,10 +279,17 @@ async function loadAvailability() {
     // Visitors can still use the interactive demo while the store is offline.
   }
 }
+const earlyChoice = typeof gpStatus!=="undefined" && paidArrival() && location.hash!=="#pricing";
+if(earlyChoice) offerMeasurement("https://good-point-accounts-production.up.railway.app",gpStatus);
 const gpCountsReady = loadAvailability();
 
+function paidArrival(){
+  const p=new URLSearchParams(location.search);
+  return (p.get("utm_source")==="meta" && p.get("utm_medium")==="paid_social")||/^[A-Za-z0-9_-]{12,512}$/.test(p.get("fbclid")||"");
+}
+
 // Measurement is independent of checkout. An unavailable tracker must never block a sale.
-function offerMeasurement(accounts) {
+function offerMeasurement(accounts, availability) {
   const params=new URLSearchParams(location.search);
   const optedOut=()=>navigator.globalPrivacyControl===true || navigator.doNotTrack==="1" || window.doNotTrack==="1";
   if(location.origin!=="https://trygoodpoint.com" || optedOut())return;
@@ -261,16 +297,33 @@ function offerMeasurement(accounts) {
   const prompt=document.createElement("aside");
   prompt.setAttribute("aria-label","Optional ad measurement");
   prompt.className="measurement";
-  prompt.innerHTML='<b>Allow ad measurement?</b><p>Allow Good Point and Meta to measure visits, demos, checkout and purchases using the Meta Pixel, browser and click IDs, campaign tags, purchase amount and a hashed checkout email for matching. Meta may set cookies. Our checkout cookie lasts one hour. You can decline and still buy.</p><div><button class="pill small">Decline</button><button class="pill small">Allow</button></div>';
-  // Don't insert a late prompt above a visitor who already jumped to pricing.
-  // Keep the choice inline, clear of both the video and the purchase controls.
-  const introEnd=document.querySelector(".hero .compat");
-  const pastIntro=location.hash==="#pricing" || introEnd.getBoundingClientRect().bottom<0;
-  const anchor=pastIntro?document.querySelector("#pricing .pricing-help"):introEnd;
-  anchor.after(prompt);
+  const info="With your permission, Good Point and Meta measure visits, demos, checkout and purchases. The Meta Pixel may set cookies. Data includes browser and click IDs, campaign tags, purchase amount and a hashed checkout email for matching. The checkout cookie lasts an hour. You can decline and still buy.";
+  if(availability){
+    prompt.classList.add("arrival");
+    prompt.innerHTML='<details><summary>Let Meta measure visits and purchases? <span>Details</span></summary><p>'+info+'</p></details><div><button type="button" class="pill small">Decline</button><button type="button" class="pill small">Allow</button></div>';
+    document.getElementById("gp-ad-choice").append(prompt);
+  }else{
+    prompt.innerHTML='<b>Allow ad measurement?</b><p>'+info+'</p><div><button type="button" class="pill small">Decline</button><button type="button" class="pill small">Allow</button></div>';
+    // Don't insert a late prompt above a visitor who already jumped to pricing.
+    const introEnd=document.querySelector(".hero .compat");
+    const pastIntro=location.hash==="#pricing" || introEnd.getBoundingClientRect().bottom<0;
+    const anchor=pastIntro?document.querySelector("#pricing .pricing-help"):introEnd;
+    anchor.after(prompt);
+  }
   const [no,yes]=prompt.querySelectorAll("button");
-  no.onclick=()=>prompt.remove();
-  yes.onclick=()=>{
+  let closed=false;
+  no.onclick=()=>{closed=true;prompt.remove()};
+  if(availability)availability.then(status=>{
+    if(!status?.ok || !status.measurement || !["all","desktop"].includes(status.sales))prompt.remove();
+  });
+  yes.onclick=async ()=>{
+    if(closed||yes.disabled)return;
+    if(availability){
+      yes.disabled=true;
+      const status=await availability;
+      if(closed||!status?.ok||status.measurement!==true||!["all","desktop"].includes(status.sales))return;
+    }
+    closed=true;
     prompt.remove();
     if(optedOut())return;
     let active=true;
@@ -308,10 +361,25 @@ function offerMeasurement(accounts) {
       document.cookie="_fbp="+fbp+"; Max-Age=3600; Path=/; Secure; SameSite=Lax";
       if(fbc)document.cookie="_fbc="+fbc+"; Max-Age=3600; Path=/; Secure; SameSite=Lax";
     }catch{}
+    q("set","autoConfig",false,"1680027827192456");
     q("init","1680027827192456");
     document.head.append(sdk);
-    let chain=send("PageView").then(async r=>{
-      const ids=r?.ok?await r.json():null;
+    // Match the server's deduplication keys. No storefront round trip on the
+    // browser Pixel's critical path. Older webviews use the returned IDs.
+    const landing=send("PageView").then(r=>r?.ok?r.json():null).catch(()=>null);
+    let chain=landing;
+    async function browserIds(){
+      try{
+        if(!crypto.subtle || typeof TextEncoder==="undefined")return landing;
+        const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))),
+          b=>b.toString(16).padStart(2,"0")).join("");
+        const dataset="1680027827192456";
+        const visit=await sha(dataset+"|v2|"+(click||fbp));
+        const id=name=>sha([dataset,visit,name,""].join("|"));
+        return {PageView:await id("PageView"),ViewContent:await id("ViewContent")};
+      }catch{return landing;}
+    }
+    browserIds().then(ids=>{
       if(active && !optedOut())for(const name of ["PageView","ViewContent"])
         if(/^[a-f0-9]{64}$/.test(ids?.[name]))q("track",name,{},{eventID:ids[name]});
     }).catch(()=>{});
